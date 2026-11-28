@@ -1,4 +1,5 @@
 import math
+import os
 import random
 
 import habitat_sim
@@ -11,12 +12,12 @@ from nuance.config import (BODY_CHECK_STEP_M, BODY_MIN_CLEARANCE, CHASE_DEPTH_RE
                            SPOT_HALF_LENGTH, TOPDOWN_CAM_HEIGHT, TOPDOWN_RES)
 from nuance.context import _cum, _heading, _pos
 
-def make_sim(scene_id: str, seed: int = 0) -> habitat_sim.Simulator:
+def make_sim(scene_id: str, seed: int = 0, sim=None) -> habitat_sim.Simulator:
     backend = habitat_sim.SimulatorConfiguration()
     backend.scene_id = scene_id
     backend.scene_dataset_config_file = SCENE_DATASET
     backend.enable_physics = True
-    backend.gpu_device_id = 0
+    backend.gpu_device_id = int(os.environ.get("NUANCE_GPU_DEVICE", 0))  # -1: any EGL device (Mesa software on CPU nodes)
 
     top = habitat_sim.CameraSensorSpec()
     top.uuid = "topdown"
@@ -51,7 +52,10 @@ def make_sim(scene_id: str, seed: int = 0) -> habitat_sim.Simulator:
     chase_depth.position = [0.0, 0.0, 0.0]
 
     agent = habitat_sim.agent.AgentConfiguration(sensor_specifications=[top, front, chase, chase_depth])
-    sim = habitat_sim.Simulator(habitat_sim.Configuration(backend, [agent]))
+    if sim is None:
+        sim = habitat_sim.Simulator(habitat_sim.Configuration(backend, [agent]))
+    else:  # switch the scene of a live sim: the dataset stays loaded, ~1 s instead of 8-27 s for a new sim
+        sim.reconfigure(habitat_sim.Configuration(backend, [agent]))
     e = math.radians(LIGHT_SIDE_ELEV_DEG)
     lights = [((0.0, -1.0, 0.0), LIGHT_TOP)] + [
         ((math.cos(e) * math.cos(a), -math.sin(e), math.cos(e) * math.sin(a)), LIGHT_SIDE)
@@ -116,3 +120,18 @@ def body_clear(sim, path: np.ndarray) -> bool:
             if _physical_clearance(sim.pathfinder, q) < BODY_MIN_CLEARANCE:
                 return False
     return True
+
+
+def body_min_clearance(sim, path: np.ndarray) -> float:
+    """The least clearance of Spot's front and rear ends over body_clear's checks along path (negative: inside an
+    obstacle); body_clear is this >= BODY_MIN_CLEARANCE."""
+    path = np.asarray(path, dtype=float)
+    cum = _cum(path)
+    m = np.inf
+    for s in np.append(np.arange(0.0, cum[-1], BODY_CHECK_STEP_M), cum[-1]):
+        c = _pos(path, cum, s)
+        h = _heading(path, cum, s)
+        fwd = np.array([h[0], 0.0, h[1]])
+        m = min(m, *(_physical_clearance(sim.pathfinder, q) for q in (c + SPOT_HALF_LENGTH * fwd,
+                                                                     c - SPOT_HALF_LENGTH * fwd)))
+    return float(m)

@@ -16,13 +16,13 @@ def canonical(name) -> str:
     return s[:1].upper() + s[1:].lower()
 
 
-def create_app(batch_dir: Path, db_path: Path, raters=("Shay", "Henry")) -> Flask:
+def create_app(batch_dir: Path, db_path: Path, raters=("Shay", "Henry"), shared=100) -> Flask:
     batch_dir = Path(batch_dir)
     app = Flask(__name__)
     items = order_items(build_items(read_jsonl(batch_dir / "clips.jsonl")))
     by_id = {it.item_id: it for it in items}
     # Known raters split the clips; any other name still gets the full queue
-    queues = assign_items(items, [canonical(r) for r in raters])
+    queues = assign_items(items, [canonical(r) for r in raters], shared)
     db = RatingsDB(db_path)
 
     @app.get("/api/next")

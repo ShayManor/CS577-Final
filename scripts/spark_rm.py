@@ -31,7 +31,7 @@ def examples(ratings, clips):
     res = []
     for e in examples0(ratings, clips):
         if arm == "full":  # every instruction, the speed graph beside every clip
-            e["video"] = f"{D}/ctx-rate-02/videos_side/{e['clip_id']}.mp4"
+            e["video"] = e["video"].replace("/videos/", "/videos_side/")
         if arm in ("trace", "color", "side") and e["clip_id"] in S["clips"]:
             e["video"] = f"{D}/ctx-rate-02/videos_{arm}/{e['clip_id']}.mp4"
         if arm == "ratio" and e["clip_id"] in S["clips"]:
@@ -42,8 +42,10 @@ def examples(ratings, clips):
 
 
 def split(exs, *a):
-    if arm == "full":
-        return split0(exs, *a)
+    if arm == "full":  # ctx-rate-02 keeps its split, so adapters trained on it never see val or test; later batches split apart
+        old = [e for e in exs if "/ctx-rate-02/" in e["video"]]
+        new = [e for e in exs if "/ctx-rate-02/" not in e["video"]]
+        return tuple(x + y for x, y in zip(split0(old, *a), split0(new, *a)))
     return tuple([e for e in s if e["instruction"].split(SEP)[0] in speed] for s in split0(exs, *a))
 
 

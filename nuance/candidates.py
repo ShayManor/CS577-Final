@@ -915,6 +915,9 @@ def gen_approach(sim, dec: Decision, spec, rng):
             # whatever single thing Spot is walking at, said by its name
             if o is None or not o.category or o.category == "person" or o.category in RUGS:
                 return None
+            # and big enough to walk up to: not a book on a table
+            if max(o.hi[[0, 2]] - o.lo[[0, 2]]) < 0.4:
+                return None
         elif o is None or o.category != spec.referent:
             return None
         if not G.sees_object(sim, cam, dec.yaw, o, 3):
@@ -1331,6 +1334,8 @@ def gen_back(sim, dec: Decision, spec, rng):
     if side is None or length(dec.post) < 2.5:
         return None
     onward = dec.post[:max(2, int(np.searchsorted(_cum(dec.post), 4.0)) + 1)]
+    if (np.asarray(onward[-1]) - dec.p)[[0, 2]] @ np.asarray(dec.heading) < 1.0:
+        return None  # the walk bends back, so onward would read as a second "back"
     return ({"kind": "back"}, [Candidate("onward", full(dec, onward), dec.v0, 0.0),
                                Candidate("sideways", full(dec, side), dec.v0, 1.0),
                                Candidate("back", full(dec, back), dec.v0, 2.0)])

@@ -526,10 +526,13 @@ def _motion_problem(sim, path: np.ndarray, m, v0: float, v1: float):
     return None
 
 
-def render_scene(scene_id: str, batch_id: str, seed: int, out: Path) -> None:
-    from nuance.render import load_spot, render_clip, render_front, topdown_frame
+def render_scene(scene_id: str, batch_id: str, seed: int, out: Path, redo: dict = None) -> None:
+    """redo ({decision_id: k}) re-renders only those decisions, skipping each one's first k options (0 after a
+    code fix, more to move past a bad spot to its backups), and swaps them into the scene's existing part."""
+    from nuance.render import load_spot, render_clip, render_front, render_topdown_ego, topdown_frame
     from nuance.scenes import make_sim
-    decisions = [d for d in json.load(open(out / "assigned.json"))["decisions"] if d["scene_id"] == scene_id]
+    decisions = [d for d in json.load(open(out / "assigned.json"))["decisions"] if d["scene_id"] == scene_id
+                 and (redo is None or f"d{d['decision_index']:03d}" in redo)]
     if not decisions:
         return
     (out / "videos").mkdir(parents=True, exist_ok=True)
@@ -543,7 +546,7 @@ def render_scene(scene_id: str, batch_id: str, seed: int, out: Path) -> None:
             i = d0["decision_index"]
             decision_id = f"d{i:03d}"
             done = False
-            for d in [d0] + d0.get("backups", []):
+            for d in ([d0] + d0.get("backups", []))[(redo or {}).get(decision_id, 0):]:
                 with tempfile.TemporaryDirectory() as tmp:
                     motions, why = walk_candidates(sim, spot, d, Path(tmp))
                 if motions is None:
@@ -554,6 +557,7 @@ def render_scene(scene_id: str, batch_id: str, seed: int, out: Path) -> None:
                     pre = np.array(d["pre"])
                     front = f"frames/{decision_id}.png"
                     render_front(sim, spot, pre[-1], d["yaw"], out / front)
+                    render_topdown_ego(sim, spot, pre[-1], d["yaw"], out / f"frames/{decision_id}_top.png")
                     # the top-down covers every candidate's walk and the referent
                     ref_pts = [np.array(q) for o in d["referent"].get("objects", []) for q in
                                _box_corners(o["oid"], sim)] + [np.array(q) for p in d["person"] or [] for q in [p["at"]]]
@@ -596,6 +600,10 @@ def render_scene(scene_id: str, batch_id: str, seed: int, out: Path) -> None:
     finally:
         sim.close()
     (out / "parts").mkdir(exist_ok=True)
+    if redo is not None:
+        from nuance.records import read_jsonl
+        records = [r for r in read_jsonl(out / "parts" / f"{scene_id}.jsonl") if r.decision_id not in redo] + records
+        failed = json.loads((out / "parts" / f"{scene_id}.failed.json").read_text()) + failed
     write_jsonl(out / "parts" / f"{scene_id}.jsonl", records)
     (out / "parts" / f"{scene_id}.failed.json").write_text(json.dumps(failed))
 
@@ -712,7 +720,7 @@ def _instructions(arg: str) -> list:
 
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["run", "plan", "assign", "render", "merge", "sheet"])
+    ap.add_argument("step", choices=["run", "plan", "assign", "render", "merge", "sheet", "redo"])
     ap.add_argument("--scenes", default="configs/pilot_scenes.txt")
     ap.add_argument("--scene")
     ap.add_argument("--instructions", default="all", help="all, context, speed, or a file with one per line")
@@ -721,6 +729,7 @@ def main(argv=None) -> None:
     ap.add_argument("--batch-id")
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--redo", action="store_true", help="render: only the decisions in out/redo.json")
     a = ap.parse_args(argv)
     out = Path(a.out)
     scenes = [s.strip() for s in open(a.scenes) if s.strip()]
@@ -730,7 +739,7 @@ def main(argv=None) -> None:
     elif a.step == "assign":
         assign(scenes, instructions, a.per_instruction, a.seed, out)
     elif a.step == "render":
-        render_scene(a.scene, a.batch_id, a.seed, out)
+        render_scene(a.scene, a.batch_id, a.seed, out, json.load(open(out / "redo.json")) if a.redo else None)
     elif a.step == "merge":
         merge(scenes, a.batch_id, a.seed, out)
     elif a.step == "sheet":
@@ -738,17 +747,25 @@ def main(argv=None) -> None:
     else:
         out.mkdir(parents=True, exist_ok=True)
 
-        def each(step, extra):
+        def each(step, extra, todo=scenes):
             def one(s):
                 log = open(out / f"{step}-{s}.log", "w")
                 return subprocess.run([sys.executable, "-m", "nuance.generate_instructions", step, "--scene", s,
                                        "--out", str(out), "--seed", str(a.seed), "--scenes", a.scenes,
                                        "--instructions", a.instructions, *extra], stdout=log, stderr=subprocess.STDOUT).returncode
             with ThreadPoolExecutor(a.workers) as pool:
-                codes = dict(zip(scenes, pool.map(one, scenes)))
+                codes = dict(zip(todo, pool.map(one, todo)))
             bad = {s: c for s, c in codes.items() if c}
             if bad:
                 print(f"{step} failed for {bad}; see {out}/{step}-<scene>.log", flush=True)
+        if a.step == "redo":  # out/redo.json: {decision_id: options to skip}; see render_scene
+            redo = json.load(open(out / "redo.json"))
+            scenes_redo = sorted({d["scene_id"] for d in json.load(open(out / "assigned.json"))["decisions"]
+                                  if f"d{d['decision_index']:03d}" in redo})
+            each("render", ["--batch-id", a.batch_id, "--redo"], scenes_redo)
+            merge(scenes, a.batch_id, a.seed, out)
+            sheet(out)
+            return
         each("plan", [])
         assign(scenes, instructions, a.per_instruction, a.seed, out)
         each("render", ["--batch-id", a.batch_id])

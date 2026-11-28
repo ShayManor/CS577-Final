@@ -271,11 +271,16 @@ def _chase_poses(sim, spot, motion: Motion, path: np.ndarray) -> list:
         clear, unblocked = check(place(candidates[k])) if k is not None else (False, False)
         # Standing Spot keeps its camera unless that view is lost.
         if not clear or (moving and (i % CHASE_RESELECT_FRAMES == 0 or not unblocked)):
-            checks = [check(place(c)) for c in candidates]
+            done = {}
+
+            def checked(j):  # lazily, in order: the same pick as checking every candidate first, in fewer draws
+                if j not in done:
+                    done[j] = check(place(candidates[j]))
+                return done[j]
             k = next((j for j, c in enumerate(candidates)
-                      if abs(c[2]) <= np.radians(CHASE_FORE_MAX_AZ_DEG) and checks[j][1]), None)
+                      if abs(c[2]) <= np.radians(CHASE_FORE_MAX_AZ_DEG) and checked(j)[1]), None)
             if k is None:
-                k = next((j for j in range(len(candidates)) if checks[j][0]), None)
+                k = next((j for j in range(len(candidates)) if checked(j)[0]), None)
             if k is None:  # nothing passes both checks (e.g. Spot against a wall or door): no wall at the lens,
                 # then the most of Spot in view, then the least empty view
                 def quality(j):
@@ -327,7 +332,8 @@ def _border(img: np.ndarray, w: int, rgb: np.ndarray) -> None:
 
 
 def render_clip(sim, spot, motion: Motion, path: np.ndarray, decision_arc: float, out_video: Path,
-                frame=None) -> None:
+                frame=None, stride: int = 1, size=None) -> None:
+    """size: (w, h) to shrink each frame to (bicubic, as reward_model.clip_frames) and write near-lossless instead."""
     center, extent = frame if frame is not None else topdown_frame(motion)
     floor_y = float(motion.positions[:, 1].min()) - SPOT_BASE_HEIGHT
     so = sim._sensors["topdown"]._sensor_object
@@ -347,12 +353,16 @@ def render_clip(sim, spot, motion: Motion, path: np.ndarray, decision_arc: float
     half = int(np.ceil(SPOT_BOX_M / extent * TOPDOWN_RES))
     n = TOPDOWN_RES
 
-    writer = imageio.get_writer(str(out_video), fps=FPS, codec="libx264", pixelformat="yuv420p",
+    writer = imageio.get_writer(str(out_video), fps=FPS / stride, codec="libx264", pixelformat="yuv420p",
                                 macro_block_size=16, quality=None,
-                                output_params=["-crf", "18", "-preset", "slow", "-movflags", "+faststart"])
+                                output_params=["-crf", "18", "-preset", "slow", "-movflags", "+faststart"]) \
+        if size is None else imageio.get_writer(str(out_video), fps=FPS / stride, codec="libx264",
+                                                pixelformat="yuv444p", macro_block_size=16, output_params=["-crf", "12"])
     chase = _chase_poses(sim, spot, motion, path)
     try:
         for i, (t, (cam, cam_yaw, cam_pitch)) in enumerate(zip(motion.times, chase)):
+            if i % stride:  # every stride-th frame only, at FPS / stride
+                continue
             place_motion(spot, motion, i)
             pos = motion.positions[i]
             _set_agent(sim, [center[0], floor_y, center[1]], 0.0)
@@ -372,7 +382,11 @@ def render_clip(sim, spot, motion: Motion, path: np.ndarray, decision_arc: float
             if t >= T_DECISION_S - 1e-9:
                 for view in views:
                     _border(view, DECISION_BORDER_PX, PATH_POST_RGB)
-            writer.append_data(np.concatenate(views, axis=1))
+            out = np.concatenate(views, axis=1)
+            if size is not None:
+                from PIL import Image
+                out = np.asarray(Image.fromarray(out).resize(size, Image.BICUBIC))
+            writer.append_data(out)
     finally:
         writer.close()
 
@@ -384,3 +398,33 @@ def render_front(sim, spot, position: np.ndarray, yaw: float, out_png: Path) -> 
     place_spot(spot, position, yaw)
     _set_agent(sim, position, yaw)
     imageio.imwrite(str(out_png), _draw(sim, "front"))
+
+
+EGO_MAP_M = 12.0  # the policy's top-down map spans this many meters, centered on Spot
+EGO_MAP_RES = 448
+EGO_GRID_M = 1.0
+
+
+def render_topdown_ego(sim, spot, position: np.ndarray, yaw: float, out_png: Path) -> None:
+    """The policy's map: top-down, centered on Spot with its heading up (its left on the image's left), grid lines
+    EGO_GRID_M apart."""
+    from PIL import Image
+    spot.translation = HIDDEN
+    position = np.array(position, dtype=float)
+    position[1] = _floor_y(sim, position)
+    place_spot(spot, position, yaw)
+    so = sim._sensors["topdown"]._sensor_object
+    spec = so.specification()
+    spec.ortho_scale = 1.0 / EGO_MAP_M
+    so.set_projection_params(spec)
+    _set_agent(sim, position, yaw)
+    img = _draw(sim, "topdown")
+    img = np.where((img.max(axis=-1) < VOID_THRESH)[..., None], VOID_RGB, img).astype(np.uint8)
+    img = np.array(Image.fromarray(img).resize((EGO_MAP_RES, EGO_MAP_RES), Image.BICUBIC)).astype(float)
+    n = EGO_MAP_RES
+    for k in np.arange(-EGO_MAP_M / 2, EGO_MAP_M / 2 + 1e-9, EGO_GRID_M):
+        c = int(round(n / 2 + k / EGO_MAP_M * n))
+        if 0 <= c < n:
+            img[c] = 0.6 * img[c] + 0.4 * 255
+            img[:, c] = 0.6 * img[:, c] + 0.4 * 255
+    imageio.imwrite(str(out_png), img.astype(np.uint8))

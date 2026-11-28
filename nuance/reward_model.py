@@ -129,14 +129,16 @@ def _lora_targets(model) -> list:
 
 class RewardModel:
     def __init__(self, model: str = DEFAULT_MODEL, adapter=None, lora_r: int = 0, load_4bit: bool = False,
-                 device=None):
+                 device=None, merged=None):
+        """merged: a dir holding `adapter` already folded into its base (faster to score with than the LoRA)."""
         import torch
         device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         from transformers import AutoModelForImageTextToText, AutoProcessor, BitsAndBytesConfig
         self.torch = torch
         meta = json.loads((Path(adapter) / "rm_meta.json").read_text()) if adapter else {}
-        model = meta.get("model", model)
+        model = merged or meta.get("model", model)
         self.fps, self.width, self.height = meta.get("fps", FPS), meta.get("frame_w", FRAME_W), meta.get("frame_h", FRAME_H)
+        self.max_frames = meta.get("args", {}).get("max_frames", 0)  # score clips thinned as in training
         self.processor = AutoProcessor.from_pretrained(model)
         self.processor.tokenizer.padding_side = "left"  # the score is read at the last position
         q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.bfloat16,
@@ -145,7 +147,7 @@ class RewardModel:
                                                                  device_map=device)
         tok = self.processor.tokenizer
         self.digit_ids = [tok.convert_tokens_to_ids(d) for d in DIGITS]
-        if adapter:
+        if adapter and not merged:
             from peft import PeftModel
             self.model = PeftModel.from_pretrained(self.model, adapter)
         elif lora_r:
@@ -182,7 +184,7 @@ class RewardModel:
         out = []
         with self.torch.inference_mode():
             for i in range(0, len(videos), batch_size):
-                items = [(clip_frames(v, self.fps, self.width, self.height), ins) for v, ins in
+                items = [(clip_frames(v, self.fps, self.width, self.height, self.max_frames), ins) for v, ins in
                          zip(videos[i:i + batch_size], instructions[i:i + batch_size])]
                 out += self.expected(self.digit_logits(items)).tolist()
         return out

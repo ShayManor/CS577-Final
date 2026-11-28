@@ -4,9 +4,9 @@ import numpy as np
 import pytest
 
 from nuance import context
-from nuance.config import NAVMESH_AGENT_RADIUS
+from nuance.config import BODY_MIN_CLEARANCE, NAVMESH_AGENT_RADIUS
 from nuance.context import measure_context
-from nuance.scenes import body_clear, make_sim, sample_path
+from nuance.scenes import body_clear, body_min_clearance, make_sim, sample_path
 
 
 @pytest.fixture(scope="module")
@@ -65,7 +65,9 @@ def test_clearance_is_physical(sim):
 
 def test_body_clear_sampled_path_passes(sim):
     rng = random.Random(4)
-    assert any(body_clear(sim, sample_path(sim, 6.0, rng)) for _ in range(20))
+    paths = [sample_path(sim, 6.0, rng) for _ in range(20)]
+    assert any(body_clear(sim, q) for q in paths)
+    assert all((body_min_clearance(sim, q) >= BODY_MIN_CLEARANCE) == body_clear(sim, q) for q in paths)
 
 
 def test_body_clear_fails_into_obstacle(sim):
@@ -79,4 +81,5 @@ def test_body_clear_fails_into_obstacle(sim):
         if not np.isfinite(o).all() or np.linalg.norm((o - p)[[0, 2]]) < 0.5:
             continue
         assert not body_clear(sim, np.stack([p, o]))
+        assert body_min_clearance(sim, np.stack([p, o])) < BODY_MIN_CLEARANCE
         n += 1

@@ -16,6 +16,8 @@ export TRITON_CACHE_DIR=/tmp/manors-triton HF_HOME=/tmp/manors-hf HF_HUB_OFFLINE
 # GPU memory on the GB10 is host RAM the kernel does not count as pressure, so page cache grows until the driver cannot
 # allocate and the node freezes or a rank segfaults: keep our files out of the cache, and log memory every 10 s to NFS
 srun --overlap --ntasks-per-node=1 bash -c "python3 scripts/spark_evict_cache.py & scripts/spark_memsample.sh $SLURM_JOB_ID & wait" &
+# torchrun reuses one rendezvous store across restarts, so restarted ranks read the dead attempt NCCL id and hang
+export TORCH_DISABLE_SHARE_RDZV_TCP_STORE=1
 MASTER=$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -1)
 srun --overlap ../venv/bin/torchrun --nnodes=$SLURM_NNODES --nproc_per_node=1 --max-restarts=20 --rdzv_id=$SLURM_JOB_ID \
     --rdzv_backend=c10d --rdzv_endpoint=$MASTER:29511 scripts/spark_rm.py "$@" --model $MODEL

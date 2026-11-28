@@ -17,7 +17,9 @@ MAX_SPEED = 1.2  # nuance.candidates.WALK_MAX_SPEED: the walking policy tops out
 MAX_REACH_M = 9.0  # nuance.candidates.MAX_POST_M
 
 POLICY_PROMPT = (
-    "You control a Spot robot. The image is Spot's front camera. Spot is walking straight ahead at {v0:.1f} m/s. "
+    "You control a Spot robot. The first image is Spot's front camera. The second is a top-down map centered on "
+    "Spot, with Spot facing up (its left is the image's left) and grid lines 1 m apart. "
+    "Spot is walking straight ahead at {v0:.1f} m/s. "
     'You are told: "{instruction}". Choose the route Spot takes from here and its speed. Reply with JSON only: '
     '{{"via": [forward, left], "goal": [forward, left], "speed": meters_per_second}}. via and goal are points in '
     "meters in Spot's frame (forward is straight ahead, left is to Spot's left); Spot walks through via to goal and "
