@@ -1,0 +1,363 @@
+{"key": "base|greedy|ctx-test-01/d019|", "score": 2.178786039352417}
+{"key": "base|greedy|ctx-test-01/d038|", "score": 2.960623264312744}
+{"key": "base|greedy|ctx-test-01/d056|", "score": 2.826355218887329}
+{"key": "base|greedy|ctx-test-01/d070|", "score": 1.1350009441375732}
+{"key": "base|greedy|ctx-test-02/d016|", "score": 1.3559868335723877}
+{"key": "base|greedy|ctx-test-04/d011|", "score": 2.9853458404541016}
+{"key": "base|sample|ctx-test-01/d005|```json\n{\"via\": [1, 0], \"goal\": [2, 0], \"speed\": 0.73}\n```\n", "score": 2.703230381011963}
+{"key": "base|sample|ctx-test-01/d008|```json\n{\"via\": [1.5, 1.0], \"goal\": [1.0, 1.0], \"speed\": 0.6}\n```\n", "score": 3.5550057888031006}
+{"key": "base|sample|ctx-test-01/d012|```json\n{\"via\": [0.5, 0.5], \"goal\": [1, 1.25], \"speed\": 0.3}\n```\n", "score": 1.7729607820510864}
+{"key": "base|sample|ctx-test-01/d015|To navigate through the hallway to the kitchen area, Spot should accelerate to cover the distance efficiently.\n\n```json\n{\n  \"via\": [4.0, 0.0],\n  \"goal\": [6.0, 0.0],\n  \"speed\": 1.5\n}\n```\n", "score": 4.805673599243164}
+{"key": "base|sample|ctx-test-01/d020|```json\n{\"via\": [0.38, 0.0], \"goal\": [0.98, 0.0], \"speed\": 1.0}\n```\n", "score": 3.8050084114074707}
+{"key": "base|sample|ctx-test-01/d030|The spot moves for `forward: 1`, `left: -1`. It then waits there. The speed is `0.6` m/s.\n\n```json\n{\"via\": [1, -1], \"goal\": [1, -1], \"speed\": 0.6}\n```\n", "score": 4.159723281860352}
+{"key": "base|sample|ctx-test-01/d037|```json\n{\"via\": [0.5, 0.5], \"goal\": [1.5, 1.5], \"speed\": 0.5}\n```\n", "score": 4.591578483581543}
+{"key": "base|sample|ctx-test-01/d045|The spot moves for `0.2m` along its right axis (1.2m from the current point) and finally stops.\n\n```json\n{\n    \"via\": [1.2, 0.0],\n    \"goal\": [1.2, 0.0],\n    \"speed\": 0.5\n}\n```\n", "score": 4.529026031494141}
+{"key": "base|sample|ctx-test-01/d049|```json\n{\"via\": [0, -1], \"goal\": [0, -3], \"speed\": 0.8}\n```\n", "score": 4.715709686279297}
+{"key": "base|sample|ctx-test-01/d052|```json\n{\"via\": [0.38, 0.0], \"goal\": [0.98, 0.0], \"speed\": 1.0}\n```\n", "score": 1.5941859483718872}
+{"key": "base|sample|ctx-test-01/d055|```json\n{\n  \"via\": [-0.21, -0.79],\n  \"goal\": [0.79, -1.59],\n  \"speed\": 0.5\n}\n```\n", "score": 3.6634907722473145}
+{"key": "base|sample|ctx-test-01/d058|```json\n{\"via\": [0.67, -0.2], \"goal\": [0.34, -1.5], \"speed\": 0.7}\n```\n", "score": 1.4422616958618164}
+{"key": "base|sample|ctx-test-01/d061|```json\n{\"via\": [0, 0.7], \"goal\": [2.6, -0.5], \"speed\": 0.8}\n```\n", "score": 3.551367998123169}
+{"key": "base|sample|ctx-test-01/d065|```json\n{\"via\": [0.5, 0.5], \"goal\": [1, 1.25], \"speed\": 0.3}\n```\n", "score": 1.4171690940856934}
+{"key": "base|sample|ctx-test-01/d068|```json\n{\"via\": [0, 0.7], \"goal\": [0, 1.3], \"speed\": 0.5}\n```\n", "score": 1.5089889764785767}
+{"key": "base|sample|ctx-test-01/d070|```json\n{\"via\": [0, 0.79], \"goal\": [-0.26, 0.79], \"speed\": 0.6}\n```\n", "score": 1.267167568206787}
+{"key": "base|sample|ctx-test-01/d072|```json\n{\"via\": [0.5, 0.5], \"goal\": [1, 1.25], \"speed\": 0.9}\n```\n", "score": 4.840041160583496}
+{"key": "base|sample|ctx-test-02/d001|```json\n{\"via\": [1, 0], \"goal\": [2, 0], \"speed\": 0.5}\n```\n", "score": 3.2077040672302246}
+{"key": "base|sample|ctx-test-02/d003|```json\n{\"via\": [1.5, 0], \"goal\": [1.8, 0], \"speed\": 0.7}\n```\n", "score": 4.225887298583984}
+{"key": "base|sample|ctx-test-02/d005|```json\n{\"via\": [2, 0], \"goal\": [4, 0], \"speed\": 1}\n```\n", "score": 4.166975975036621}
+{"key": "base|sample|ctx-test-02/d010|```json\n{\"via\": [1, 0], \"goal\": [2, 0], \"speed\": 1}\n```\n", "score": 2.1271495819091797}
+{"key": "base|sample|ctx-test-02/d015|```json\n{\"via\": [0.5, 0.5], \"goal\": [1, 1.25], \"speed\": 0.3}\n```\n", "score": 2.513388156890869}
+{"key": "base|sample|ctx-test-02/d018|```json\n{\"via\": [2.8, 0], \"goal\": [4.6, 0], \"speed\": 0.6}\n```\n", "score": 2.5953612327575684}
+{"key": "base|sample|ctx-test-03/d002|```json\n{\"via\": [0, 0.79], \"goal\": [-0.26, 0.79], \"speed\": 0.8}\n```\n", "score": 3.897529125213623}
+{"key": "base|sample|ctx-test-03/d005|```json\n{\"via\": [0.0, 0.0], \"goal\": [0.0, -2.0], \"speed\": 0.15}\n```\n", "score": 4.351071357727051}
+{"key": "base|sample|ctx-test-03/d015|```json\n{\"via\": [0, -1], \"goal\": [0, -1], \"speed\": 0.7}\n```\n", "score": 1.211820363998413}
+{"key": "base|sample|ctx-test-04/d005|```json\n{\"via\": [0.67, 0.0], \"goal\": [0.67, 1.5], \"speed\": 0.35}\n```\n", "score": 2.613908290863037}
+{"key": "base|sample|ctx-test-04/d011|```json\n{\"via\": [0, 0.79], \"goal\": [-0.26, 0.79], \"speed\": 0.6}\n```\n", "score": 2.7499358654022217}
+{"key": "base|sample|ctx-test-04/d017|```json\n{\"via\": [0, -1], \"goal\": [0, -2], \"speed\": 0.8}\n```\n", "score": 1.455428123474121}
+{"key": "base|sample|ctx-test-04/d025|```json\n{\"via\": [0, -1], \"goal\": [0, -1], \"speed\": 0.7}\n```\n", "score": 2.07857608795166}
+{"key": "dpo|greedy|ctx-test-01/d013|", "score": 4.847592830657959}
+{"key": "dpo|greedy|ctx-test-01/d021|", "score": 4.856051921844482}
+{"key": "dpo|greedy|ctx-test-01/d030|", "score": 4.047266960144043}
+{"key": "dpo|greedy|ctx-test-01/d044|", "score": 3.6912527084350586}
+{"key": "dpo|greedy|ctx-test-01/d052|", "score": 2.6613364219665527}
+{"key": "dpo|greedy|ctx-test-01/d068|", "score": 1.3696385622024536}
+{"key": "dpo|greedy|ctx-test-02/d002|", "score": 4.378133773803711}
+{"key": "dpo|greedy|ctx-test-02/d013|", "score": 4.86233377456665}
+{"key": "dpo|greedy|ctx-test-03/d015|", "score": 4.711560249328613}
+{"key": "dpo|sample|ctx-test-01/d000|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.97}\n", "score": 4.409479141235352}
+{"key": "dpo|sample|ctx-test-01/d003|{\"via\": [2.2, -0.0], \"goal\": [4.5, -0.2], \"speed\": 1.05}\n", "score": 4.8558197021484375}
+{"key": "dpo|sample|ctx-test-01/d005|{\"via\": [2.2, 0.0], \"goal\": [4.5, -0.1], \"speed\": 0.93}\n", "score": 4.763105869293213}
+{"key": "dpo|sample|ctx-test-01/d007|{\"via\": [2.2, 0.0], \"goal\": [4.5, 0.0], \"speed\": 1.05}\n", "score": 4.819685935974121}
+{"key": "dpo|sample|ctx-test-01/d008|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.1], \"speed\": 0.97}\n", "score": 4.08658504486084}
+{"key": "dpo|sample|ctx-test-01/d010|{\"via\": [2.2, -0.0], \"goal\": [4.5, -0.0], \"speed\": 1.24}\n", "score": 4.919173717498779}
+{"key": "dpo|sample|ctx-test-01/d013|{\"via\": [2.2, -0.0], \"goal\": [4.5, -0.0], \"speed\": 1.17}\n", "score": 4.778667449951172}
+{"key": "dpo|sample|ctx-test-01/d014|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 1.16}\n", "score": 4.8553571701049805}
+{"key": "dpo|sample|ctx-test-01/d016|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.1], \"speed\": 1.15}\n", "score": 4.937394618988037}
+{"key": "dpo|sample|ctx-test-01/d018|{\"via\": [1.4, 0.0], \"goal\": [2.9, -0.1], \"speed\": 1.16}\n", "score": 3.1571998596191406}
+{"key": "dpo|sample|ctx-test-01/d019|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.1], \"speed\": 1.18}\n", "score": 4.923797607421875}
+{"key": "dpo|sample|ctx-test-01/d021|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.1], \"speed\": 1.15}\n", "score": 4.833745002746582}
+{"key": "dpo|sample|ctx-test-01/d023|{\"via\": [2.2, -0.0], \"goal\": [4.5, -0.2], \"speed\": 1.15}\n", "score": 4.911044597625732}
+{"key": "dpo|sample|ctx-test-01/d024|{\"via\": [2.2, 0.0], \"goal\": [4.5, 0.0], \"speed\": 0.94}\n", "score": 4.840512275695801}
+{"key": "dpo|sample|ctx-test-01/d025|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.1], \"speed\": 0.65}\n", "score": 4.704280376434326}
+{"key": "dpo|sample|ctx-test-01/d027|{\"via\": [2.3, -0.0], \"goal\": [4.5, -0.0], \"speed\": 0.47}\n", "score": 4.607578754425049}
+{"key": "dpo|sample|ctx-test-01/d029|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.62}\n", "score": 4.46552848815918}
+{"key": "dpo|sample|ctx-test-01/d031|{\"via\": [2.3, -0.0], \"goal\": [4.5, -0.0], \"speed\": 0.53}\n", "score": 4.444705963134766}
+{"key": "dpo|sample|ctx-test-01/d034|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.26}\n", "score": 4.264296531677246}
+{"key": "dpo|sample|ctx-test-01/d036|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.31}\n", "score": 4.085280895233154}
+{"key": "dpo|sample|ctx-test-01/d037|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.42}\n", "score": 4.769879341125488}
+{"key": "dpo|sample|ctx-test-01/d041|{\"via\": [2.2, 0.0], \"goal\": [4.4, 0.0], \"speed\": 0.46}\n", "score": 4.53100061416626}
+{"key": "dpo|sample|ctx-test-01/d043|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.1], \"speed\": 0.51}\n", "score": 4.0245361328125}
+{"key": "dpo|sample|ctx-test-01/d045|{\"via\": [2.3, -0.0], \"goal\": [4.5, -0.0], \"speed\": 0.53}\n", "score": 4.78121280670166}
+{"key": "dpo|sample|ctx-test-01/d046|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.2], \"speed\": 0.52}\n", "score": 3.6923251152038574}
+{"key": "dpo|sample|ctx-test-01/d048|{\"via\": [2.3, -0.0], \"goal\": [4.5, 0.0], \"speed\": 0.76}\n", "score": 4.826596736907959}
+{"key": "dpo|sample|ctx-test-01/d049|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.84}\n", "score": 4.805778980255127}
+{"key": "dpo|sample|ctx-test-01/d051|{\"via\": [2.3, -0.0], \"goal\": [4.5, -0.0], \"speed\": 0.65}\n", "score": 4.443618297576904}
+{"key": "dpo|sample|ctx-test-01/d052|{\"via\": [2.5, 0.4], \"goal\": [5.0, -0.1], \"speed\": 0.68}\n", "score": 2.6613364219665527}
+{"key": "dpo|sample|ctx-test-01/d053|{\"via\": [2.5, 0.4], \"goal\": [5.0, -0.2], \"speed\": 0.72}\n", "score": 3.4417004585266113}
+{"key": "dpo|sample|ctx-test-01/d054|{\"via\": [2.7, 0.4], \"goal\": [5.3, -0.2], \"speed\": 0.53}\n", "score": 2.0124545097351074}
+{"key": "dpo|sample|ctx-test-01/d057|{\"via\": [2.7, 1.5], \"goal\": [5.3, -0.1], \"speed\": 0.72}\n", "score": 3.426024913787842}
+{"key": "dpo|sample|ctx-test-01/d061|{\"via\": [2.7, -0.6], \"goal\": [5.3, 0.5], \"speed\": 0.84}\n", "score": 3.0164873600006104}
+{"key": "dpo|sample|ctx-test-01/d067|{\"via\": [2.0, 0.4], \"goal\": [4.2, 0.4], \"speed\": 0.84}\n", "score": 1.152717113494873}
+{"key": "dpo|sample|ctx-test-01/d069|{\"via\": [1.8, -0.9], \"goal\": [3.5, -0.9], \"speed\": 0.68}\n", "score": 1.112092137336731}
+{"key": "dpo|sample|ctx-test-01/d070|{\"via\": [2.0, 0.4], \"goal\": [4.2, 0.4], \"speed\": 0.61}\n", "score": 1.2555664777755737}
+{"key": "dpo|sample|ctx-test-01/d071|{\"via\": [2.1, 0.3], \"goal\": [4.2, 0.3], \"speed\": 0.72}\n", "score": 1.3985216617584229}
+{"key": "dpo|sample|ctx-test-01/d073|{\"via\": [2.1, -0.3], \"goal\": [4.2, -0.5], \"speed\": 0.65}\n", "score": 3.12294340133667}
+{"key": "dpo|sample|ctx-test-01/d074|{\"via\": [2.9, -0.4], \"goal\": [5.9, 1.4], \"speed\": 0.82}\n", "score": 1.5507150888442993}
+{"key": "dpo|sample|ctx-test-02/d002|{\"via\": [0.6, -0.0], \"goal\": [1.3, -0.0], \"speed\": 0.64}\n", "score": 4.367146968841553}
+{"key": "dpo|sample|ctx-test-02/d003|{\"via\": [1.0, -0.0], \"goal\": [2.1, -0.0], \"speed\": 0.68}\n", "score": 4.225854873657227}
+{"key": "dpo|sample|ctx-test-02/d005|{\"via\": [2.4, 0.0], \"goal\": [4.8, 0.0], \"speed\": 0.68}\n", "score": 3.631722927093506}
+{"key": "dpo|sample|ctx-test-02/d008|{\"via\": [2.1, 0.0], \"goal\": [4.2, 0.0], \"speed\": 0.76}\n", "score": 3.9708287715911865}
+{"key": "dpo|sample|ctx-test-02/d009|{\"via\": [2.0, 0.0], \"goal\": [4.0, 0.0], \"speed\": 0.62}\n", "score": 4.706479549407959}
+{"key": "dpo|sample|ctx-test-02/d011|{\"via\": [1.7, -0.4], \"goal\": [3.4, -0.8], \"speed\": 0.62}\n", "score": 1.8878583908081055}
+{"key": "dpo|sample|ctx-test-02/d012|{\"via\": [2.2, -0.4], \"goal\": [4.4, -0.8], \"speed\": 0.65}\n", "score": 3.2177839279174805}
+{"key": "dpo|sample|ctx-test-02/d013|{\"via\": [2.3, -0.0], \"goal\": [4.5, -0.3], \"speed\": 0.62}\n", "score": 4.735722064971924}
+{"key": "dpo|sample|ctx-test-02/d014|{\"via\": [1.0, 0.6], \"goal\": [2.0, 0.9], \"speed\": 0.72}\n", "score": 1.9342012405395508}
+{"key": "dpo|sample|ctx-test-02/d015|{\"via\": [2.0, 0.4], \"goal\": [4.2, -0.1], \"speed\": 0.63}\n", "score": 1.4501802921295166}
+{"key": "dpo|sample|ctx-test-02/d019|{\"via\": [2.9, -0.0], \"goal\": [5.8, 0.3], \"speed\": 0.61}\n", "score": 2.6622238159179688}
+{"key": "dpo|sample|ctx-test-02/d022|{\"via\": [2.9, 0.4], \"goal\": [5.9, -0.1], \"speed\": 0.62}\n", "score": 4.786571025848389}
+{"key": "dpo|sample|ctx-test-03/d002|{\"via\": [1.4, 0.0], \"goal\": [2.8, 0.0], \"speed\": 0.76}\n", "score": 4.62744140625}
+{"key": "dpo|sample|ctx-test-03/d003|{\"via\": [1.4, 0.0], \"goal\": [2.8, 0.0], \"speed\": 0.53}\n", "score": 4.600615978240967}
+{"key": "dpo|sample|ctx-test-03/d015|{\"via\": [-1.0, 0.9], \"goal\": [-3.4, 0.8], \"speed\": 0.65}\n", "score": 4.862096786499023}
+{"key": "dpo|sample|ctx-test-04/d004|{\"via\": [1.5, 0.0], \"goal\": [3.0, 0.0], \"speed\": 0.62}\n", "score": 3.0674691200256348}
+{"key": "dpo|sample|ctx-test-04/d007|{\"via\": [1.6, -0.0], \"goal\": [3.3, -0.0], \"speed\": 0.64}\n", "score": 3.338428020477295}
+{"key": "dpo|sample|ctx-test-04/d015|{\"via\": [-0.0, 0.9], \"goal\": [-1.3, 0.9], \"speed\": 0.72}\n", "score": 4.561742782592773}
+{"key": "dpo|sample|ctx-test-04/d020|{\"via\": [-0.0, -0.9], \"goal\": [-1.4, -0.9], \"speed\": 0.65}\n", "score": 4.190332412719727}
+{"key": "grpo-only-500|greedy|ctx-test-01/d008|", "score": 4.389004230499268}
+{"key": "grpo-only-500|greedy|ctx-test-01/d017|", "score": 4.906699180603027}
+{"key": "grpo-only-500|greedy|ctx-test-01/d028|", "score": 4.018337249755859}
+{"key": "grpo-only-500|greedy|ctx-test-01/d037|", "score": 4.849678039550781}
+{"key": "grpo-only-500|greedy|ctx-test-01/d045|", "score": 4.847456455230713}
+{"key": "grpo-only-500|greedy|ctx-test-01/d057|", "score": 3.0288987159729004}
+{"key": "grpo-only-500|greedy|ctx-test-01/d070|", "score": 1.229543685913086}
+{"key": "grpo-only-500|greedy|ctx-test-02/d006|", "score": 4.839873313903809}
+{"key": "grpo-only-500|greedy|ctx-test-02/d016|", "score": 2.171492099761963}
+{"key": "grpo-only-500|greedy|ctx-test-03/d001|", "score": 4.2334113121032715}
+{"key": "grpo-only-500|greedy|ctx-test-04/d000|", "score": 3.148609161376953}
+{"key": "grpo-only-500|greedy|ctx-test-04/d018|", "score": 4.924892902374268}
+{"key": "grpo-only-500|sample|ctx-test-01/d006|{\n  \"via\": [\n    1.0,\n    0.3\n  ],\n  \"goal\": [\n    2.5,\n    0.5\n  ],\n  \"speed\": 2.0\n}\n", "score": 4.787444591522217}
+{"key": "grpo-only-500|sample|ctx-test-01/d011|{\n  \"via\": [\n    1.0,\n    0.3\n  ],\n  \"goal\": [\n    3.0,\n    0.5\n  ],\n  \"speed\": 2.0\n}\n", "score": 4.748501777648926}
+{"key": "grpo-only-500|sample|ctx-test-01/d017|{\n  \"via\": [\n    1.0,\n    0.3\n  ],\n  \"goal\": [\n    3.0,\n    0.0\n  ],\n  \"speed\": 2.0\n}\n", "score": 4.906699180603027}
+{"key": "grpo-only-500|sample|ctx-test-01/d023|{\n  \"via\": [\n    1.0,\n    0.3\n  ],\n  \"goal\": [\n    3.0,\n    0.5\n  ],\n  \"speed\": 2.0\n}\n", "score": 4.929255485534668}
+{"key": "grpo-only-500|sample|ctx-test-01/d027|{\n  \"via\": [\n    1.0,\n    0.3\n  ],\n  \"goal\": [\n    3.0,\n    0.5\n  ],\n  \"speed\": 0.4\n}\n", "score": 2.3799712657928467}
+{"key": "grpo-only-500|sample|ctx-test-01/d032|{\n  \"via\": [\n    0.3,\n    0.3\n  ],\n  \"goal\": [\n    2.0,\n    0.0\n  ],\n  \"speed\": 0.6\n}\n", "score": 4.273979187011719}
+{"key": "grpo-only-500|sample|ctx-test-01/d039|{\n  \"via\": [\n    0.3,\n    0.3\n  ],\n  \"goal\": [\n    2.0,\n    0.0\n  ],\n  \"speed\": 0.2\n}\n", "score": 4.778725624084473}
+{"key": "grpo-only-500|sample|ctx-test-01/d043|{\n  \"via\": [\n    0.3,\n    0.0\n  ],\n  \"goal\": [\n    2.0,\n    0.0\n  ],\n  \"speed\": 0.3\n}\n", "score": 4.798975944519043}
+{"key": "grpo-only-500|sample|ctx-test-01/d047|{\n  \"via\": [\n    0.3,\n    0.3\n  ],\n  \"goal\": [\n    3.0,\n    0.0\n  ],\n  \"speed\": 0.3\n}\n", "score": 4.786612510681152}
+{"key": "grpo-only-500|sample|ctx-test-01/d054|{\n  \"via\": [\n    0.3,\n    0.8\n  ],\n  \"goal\": [\n    2.0,\n    1.0\n  ],\n  \"speed\": 0.75\n}\n", "score": 3.8464245796203613}
+{"key": "grpo-only-500|sample|ctx-test-01/d059|{\n  \"via\": [\n    1.0,\n    0.3\n  ],\n  \"goal\": [\n    3.0,\n    0.0\n  ],\n  \"speed\": 0.5\n}\n", "score": 1.2927898168563843}
+{"key": "grpo-only-500|sample|ctx-test-01/d067|{\n  \"via\": [\n    0.3,\n    0.5\n  ],\n  \"goal\": [\n    1.0,\n    0.0\n  ],\n  \"speed\": 1.0\n}\n", "score": 1.693320870399475}
+{"key": "grpo-only-500|sample|ctx-test-01/d069|{\n  \"via\": [\n    1.0,\n    0.3\n  ],\n  \"goal\": [\n    3.0,\n    0.5\n  ],\n  \"speed\": 0.7\n}\n", "score": 4.256418228149414}
+{"key": "grpo-only-500|sample|ctx-test-01/d073|{\n  \"via\": [\n    0.3,\n    0.3\n  ],\n  \"goal\": [\n    2.0,\n    0.5\n  ],\n  \"speed\": 0.4\n}\n", "score": 3.3518824577331543}
+{"key": "grpo-only-500|sample|ctx-test-02/d007|{\n  \"via\": [\n    0.3,\n    0.0\n  ],\n  \"goal\": [\n    0.3,\n    0.0\n  ],\n  \"speed\": 0.6\n}\n", "score": 4.950521945953369}
+{"key": "grpo-only-500|sample|ctx-test-02/d011|{\n  \"via\": [\n    1.0,\n    0.3\n  ],\n  \"goal\": [\n    3.0,\n    0.0\n  ],\n  \"speed\": 1.0\n}\n", "score": 3.3945019245147705}
+{"key": "grpo-only-500|sample|ctx-test-02/d016|{\n  \"via\": [\n    1.0,\n    0.3\n  ],\n  \"goal\": [\n    3.0,\n    0.0\n  ],\n  \"speed\": 1.5\n}\n", "score": 2.2299997806549072}
+{"key": "grpo-only-500|sample|ctx-test-02/d019|{\n  \"via\": [\n    1.0,\n    0.3\n  ],\n  \"goal\": [\n    3.0,\n    0.0\n  ],\n  \"speed\": 1.0\n}\n", "score": 2.43393611907959}
+{"key": "grpo-only-500|sample|ctx-test-02/d024|{\n  \"via\": [\n    1.0,\n    1.0\n  ],\n  \"goal\": [\n    2.0,\n    0.0\n  ],\n  \"speed\": 0.5\n}\n", "score": 1.3782172203063965}
+{"key": "grpo-only-500|sample|ctx-test-03/d003|{\n  \"via\": [\n    1.0,\n    0.3\n  ],\n  \"goal\": [\n    2.5,\n    0.2\n  ],\n  \"speed\": 0.5\n}\n", "score": 4.389245510101318}
+{"key": "grpo-only-500|sample|ctx-test-04/d000|{\n  \"via\": [\n    1.0,\n    0.3\n  ],\n  \"goal\": [\n    3.0,\n    0.5\n  ],\n  \"speed\": 0.8\n}\n", "score": 3.1194100379943848}
+{"key": "grpo-only-500|sample|ctx-test-04/d005|{\n  \"via\": [\n    0.3,\n    0.0\n  ],\n  \"goal\": [\n    2.0,\n    0.0\n  ],\n  \"speed\": 0.7\n}\n", "score": 4.31331729888916}
+{"key": "grpo-only-500|sample|ctx-test-04/d012|{\n  \"via\": [\n    0.3,\n    0.0\n  ],\n  \"goal\": [\n    2.0,\n    0.0\n  ],\n  \"speed\": 0.6\n}\n", "score": 4.075471878051758}
+{"key": "sft|greedy|ctx-test-01/d001|", "score": 3.75999116897583}
+{"key": "sft|greedy|ctx-test-01/d015|", "score": 4.9284348487854}
+{"key": "sft|greedy|ctx-test-01/d023|", "score": 4.921468734741211}
+{"key": "sft|greedy|ctx-test-01/d034|", "score": 4.124500274658203}
+{"key": "sft|greedy|ctx-test-01/d046|", "score": 2.89363956451416}
+{"key": "sft|greedy|ctx-test-01/d059|", "score": 2.1550192832946777}
+{"key": "sft|greedy|ctx-test-01/d068|", "score": 1.166751742362976}
+{"key": "sft|greedy|ctx-test-02/d002|", "score": 4.378133773803711}
+{"key": "sft|greedy|ctx-test-02/d010|", "score": 2.5736873149871826}
+{"key": "sft|greedy|ctx-test-02/d019|", "score": 2.781409740447998}
+{"key": "sft|greedy|ctx-test-03/d005|", "score": 4.1701436042785645}
+{"key": "sft|greedy|ctx-test-04/d007|", "score": 2.5678088665008545}
+{"key": "sft|sample|ctx-test-01/d000|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.97}\n", "score": 4.444314956665039}
+{"key": "sft|sample|ctx-test-01/d001|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 1.1}\n", "score": 3.745495319366455}
+{"key": "sft|sample|ctx-test-01/d005|{\"via\": [2.2, 0.0], \"goal\": [4.5, 0.0], \"speed\": 0.9}\n", "score": 4.586533069610596}
+{"key": "sft|sample|ctx-test-01/d007|{\"via\": [2.2, -0.0], \"goal\": [4.4, 0.3], \"speed\": 1.05}\n", "score": 4.757956504821777}
+{"key": "sft|sample|ctx-test-01/d008|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.65}\n", "score": 2.218315362930298}
+{"key": "sft|sample|ctx-test-01/d009|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.75}\n", "score": 4.522975921630859}
+{"key": "sft|sample|ctx-test-01/d010|{\"via\": [2.2, 0.0], \"goal\": [4.5, 0.0], \"speed\": 1.18}\n", "score": 4.928906440734863}
+{"key": "sft|sample|ctx-test-01/d012|{\"via\": [2.3, -0.0], \"goal\": [2.3, 0.7], \"speed\": 1.1}\n", "score": 4.9344682693481445}
+{"key": "sft|sample|ctx-test-01/d014|{\"via\": [2.2, -0.0], \"goal\": [4.4, 0.3], \"speed\": 1.05}\n", "score": 4.770924091339111}
+{"key": "sft|sample|ctx-test-01/d015|{\"via\": [2.2, 0.0], \"goal\": [4.5, 0.0], \"speed\": 1.15}\n", "score": 4.856051921844482}
+{"key": "sft|sample|ctx-test-01/d016|{\"via\": [2.2, 0.1], \"goal\": [4.5, 0.4], \"speed\": 1.16}\n", "score": 4.919275283813477}
+{"key": "sft|sample|ctx-test-01/d017|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.76}\n", "score": 4.691374778747559}
+{"key": "sft|sample|ctx-test-01/d019|{\"via\": [2.2, -0.0], \"goal\": [4.4, -0.0], \"speed\": 1.2}\n", "score": 4.893069267272949}
+{"key": "sft|sample|ctx-test-01/d020|{\"via\": [2.2, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.7}\n", "score": 2.0035061836242676}
+{"key": "sft|sample|ctx-test-01/d021|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.97}\n", "score": 4.636476039886475}
+{"key": "sft|sample|ctx-test-01/d022|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 1.1}\n", "score": 4.9267120361328125}
+{"key": "sft|sample|ctx-test-01/d023|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 1.12}\n", "score": 4.937222003936768}
+{"key": "sft|sample|ctx-test-01/d024|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 1.12}\n", "score": 4.918214797973633}
+{"key": "sft|sample|ctx-test-01/d025|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.7}\n", "score": 4.627048015594482}
+{"key": "sft|sample|ctx-test-01/d026|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.74}\n", "score": 4.267899990081787}
+{"key": "sft|sample|ctx-test-01/d028|{\"via\": [2.2, -0.0], \"goal\": [4.4, 0.6], \"speed\": 0.45}\n", "score": 4.043196201324463}
+{"key": "sft|sample|ctx-test-01/d029|{\"via\": [2.3, -0.0], \"goal\": [4.5, 0.0], \"speed\": 0.5}\n", "score": 4.084080219268799}
+{"key": "sft|sample|ctx-test-01/d031|{\"via\": [2.2, 0.1], \"goal\": [4.5, 0.3], \"speed\": 0.7}\n", "score": 2.667351245880127}
+{"key": "sft|sample|ctx-test-01/d034|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.31}\n", "score": 4.094910621643066}
+{"key": "sft|sample|ctx-test-01/d036|{\"via\": [2.2, 0.1], \"goal\": [4.5, 0.3], \"speed\": 0.32}\n", "score": 3.4162158966064453}
+{"key": "sft|sample|ctx-test-01/d037|{\"via\": [2.3, -0.0], \"goal\": [4.5, 0.0], \"speed\": 0.5}\n", "score": 4.525557994842529}
+{"key": "sft|sample|ctx-test-01/d038|{\"via\": [2.4, 0.0], \"goal\": [5.0, 0.4], \"speed\": 0.31}\n", "score": 3.8639729022979736}
+{"key": "sft|sample|ctx-test-01/d039|{\"via\": [2.4, 0.0], \"goal\": [5.0, 0.0], \"speed\": 0.31}\n", "score": 4.571623802185059}
+{"key": "sft|sample|ctx-test-01/d042|{\"via\": [2.2, -0.0], \"goal\": [4.4, 0.3], \"speed\": 0.41}\n", "score": 3.39926815032959}
+{"key": "sft|sample|ctx-test-01/d044|{\"via\": [2.2, -0.0], \"goal\": [4.4, 0.3], \"speed\": 0.4}\n", "score": 4.258859634399414}
+{"key": "sft|sample|ctx-test-01/d045|{\"via\": [2.2, 0.1], \"goal\": [4.5, 0.3], \"speed\": 0.7}\n", "score": 2.8095145225524902}
+{"key": "sft|sample|ctx-test-01/d046|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.35}\n", "score": 4.61733865737915}
+{"key": "sft|sample|ctx-test-01/d047|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.52}\n", "score": 4.8354973793029785}
+{"key": "sft|sample|ctx-test-01/d049|{\"via\": [2.2, -0.0], \"goal\": [4.4, 0.3], \"speed\": 0.81}\n", "score": 4.823703289031982}
+{"key": "sft|sample|ctx-test-01/d050|{\"via\": [2.2, 0.1], \"goal\": [4.5, 0.3], \"speed\": 0.96}\n", "score": 4.776767253875732}
+{"key": "sft|sample|ctx-test-01/d051|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.76}\n", "score": 4.595705509185791}
+{"key": "sft|sample|ctx-test-01/d053|{\"via\": [2.4, 0.6], \"goal\": [4.9, 0.1], \"speed\": 0.7}\n", "score": 3.4608840942382812}
+{"key": "sft|sample|ctx-test-01/d054|{\"via\": [2.5, 1.2], \"goal\": [5.2, -0.0], \"speed\": 0.54}\n", "score": 2.8532888889312744}
+{"key": "sft|sample|ctx-test-01/d056|{\"via\": [2.7, 0.8], \"goal\": [5.3, -0.0], \"speed\": 0.57}\n", "score": 1.514580488204956}
+{"key": "sft|sample|ctx-test-01/d058|{\"via\": [2.3, 0.2], \"goal\": [4.5, 0.7], \"speed\": 0.65}\n", "score": 2.5914433002471924}
+{"key": "sft|sample|ctx-test-01/d059|{\"via\": [2.7, 0.2], \"goal\": [5.3, -0.0], \"speed\": 0.53}\n", "score": 1.3946189880371094}
+{"key": "sft|sample|ctx-test-01/d061|{\"via\": [2.7, 0.8], \"goal\": [5.3, -0.2], \"speed\": 0.76}\n", "score": 3.458622455596924}
+{"key": "sft|sample|ctx-test-01/d066|{\"via\": [2.0, -0.2], \"goal\": [4.2, -0.2], \"speed\": 0.53}\n", "score": 2.8069751262664795}
+{"key": "sft|sample|ctx-test-01/d067|{\"via\": [2.0, 0.2], \"goal\": [4.2, 0.2], \"speed\": 0.81}\n", "score": 1.2154364585876465}
+{"key": "sft|sample|ctx-test-01/d068|{\"via\": [2.1, 0.2], \"goal\": [4.2, 0.3], \"speed\": 0.53}\n", "score": 1.2497470378875732}
+{"key": "sft|sample|ctx-test-01/d069|{\"via\": [1.4, 0.6], \"goal\": [2.9, 0.5], \"speed\": 0.7}\n", "score": 3.759370803833008}
+{"key": "sft|sample|ctx-test-01/d070|{\"via\": [2.1, -0.3], \"goal\": [4.2, -0.4], \"speed\": 0.57}\n", "score": 1.5483906269073486}
+{"key": "sft|sample|ctx-test-01/d071|{\"via\": [2.1, -0.3], \"goal\": [4.2, -0.4], \"speed\": 0.68}\n", "score": 2.779904842376709}
+{"key": "sft|sample|ctx-test-01/d072|{\"via\": [2.1, -0.5], \"goal\": [4.2, -0.5], \"speed\": 0.86}\n", "score": 1.091261863708496}
+{"key": "sft|sample|ctx-test-01/d074|{\"via\": [2.4, 0.6], \"goal\": [4.5, 0.8], \"speed\": 0.76}\n", "score": 1.1244103908538818}
+{"key": "sft|sample|ctx-test-02/d001|{\"via\": [1.7, 0.0], \"goal\": [3.4, 0.0], \"speed\": 0.76}\n", "score": 3.2164554595947266}
+{"key": "sft|sample|ctx-test-02/d002|{\"via\": [1.4, 0.0], \"goal\": [2.7, 0.0], \"speed\": 0.61}\n", "score": 3.255321502685547}
+{"key": "sft|sample|ctx-test-02/d003|{\"via\": [1.4, 0.0], \"goal\": [2.7, 0.0], \"speed\": 0.71}\n", "score": 4.256855010986328}
+{"key": "sft|sample|ctx-test-02/d004|{\"via\": [2.2, -0.0], \"goal\": [4.4, 0.2], \"speed\": 0.61}\n", "score": 4.024426460266113}
+{"key": "sft|sample|ctx-test-02/d005|{\"via\": [2.4, 0.0], \"goal\": [4.7, 0.0], \"speed\": 0.68}\n", "score": 2.8867857456207275}
+{"key": "sft|sample|ctx-test-02/d006|{\"via\": [0.4, 0.0], \"goal\": [0.7, 0.0], \"speed\": 0.56}\n", "score": 3.4944071769714355}
+{"key": "sft|sample|ctx-test-02/d007|{\"via\": [0.4, 0.0], \"goal\": [0.7, 0.0], \"speed\": 0.56}\n", "score": 3.776984691619873}
+{"key": "sft|sample|ctx-test-02/d008|{\"via\": [2.0, 0.0], \"goal\": [4.0, 0.0], \"speed\": 0.83}\n", "score": 3.8645811080932617}
+{"key": "sft|sample|ctx-test-02/d009|{\"via\": [1.8, -0.0], \"goal\": [3.9, -0.0], \"speed\": 0.6}\n", "score": 4.62711763381958}
+{"key": "sft|sample|ctx-test-02/d011|{\"via\": [0.4, 0.6], \"goal\": [0.9, 1.1], \"speed\": 0.56}\n", "score": 2.9710116386413574}
+{"key": "sft|sample|ctx-test-02/d012|{\"via\": [1.8, -0.0], \"goal\": [3.9, -1.3], \"speed\": 0.7}\n", "score": 2.392808437347412}
+{"key": "sft|sample|ctx-test-02/d013|{\"via\": [1.9, 0.2], \"goal\": [3.7, 0.4], \"speed\": 0.64}\n", "score": 3.8430190086364746}
+{"key": "sft|sample|ctx-test-02/d014|{\"via\": [1.8, -0.0], \"goal\": [3.4, -1.4], \"speed\": 0.7}\n", "score": 4.681909084320068}
+{"key": "sft|sample|ctx-test-02/d016|{\"via\": [2.4, 0.0], \"goal\": [4.7, 0.4], \"speed\": 0.87}\n", "score": 4.150081157684326}
+{"key": "sft|sample|ctx-test-02/d018|{\"via\": [2.3, 0.0], \"goal\": [4.5, 0.0], \"speed\": 0.64}\n", "score": 2.734771728515625}
+{"key": "sft|sample|ctx-test-02/d019|{\"via\": [2.5, -0.0], \"goal\": [5.1, 0.2], \"speed\": 0.57}\n", "score": 3.0581986904144287}
+{"key": "sft|sample|ctx-test-02/d023|{\"via\": [2.4, 0.6], \"goal\": [4.9, 0.8], \"speed\": 0.7}\n", "score": 2.4307587146759033}
+{"key": "sft|sample|ctx-test-02/d024|{\"via\": [2.5, -0.0], \"goal\": [2.5, 0.7], \"speed\": 0.68}\n", "score": 2.2199811935424805}
+{"key": "sft|sample|ctx-test-03/d001|{\"via\": [1.4, 0.0], \"goal\": [2.7, 0.0], \"speed\": 0.51}\n", "score": 3.52766752243042}
+{"key": "sft|sample|ctx-test-03/d002|{\"via\": [1.3, 0.0], \"goal\": [2.6, 0.0], \"speed\": 0.83}\n", "score": 4.544567584991455}
+{"key": "sft|sample|ctx-test-03/d003|{\"via\": [1.3, 0.0], \"goal\": [2.5, 0.0], \"speed\": 0.54}\n", "score": 4.506312847137451}
+{"key": "sft|sample|ctx-test-03/d005|{\"via\": [1.1, -0.0], \"goal\": [2.2, -0.0], \"speed\": 0.63}\n", "score": 4.096431255340576}
+{"key": "sft|sample|ctx-test-03/d007|{\"via\": [1.4, 0.0], \"goal\": [2.9, 0.0], \"speed\": 0.7}\n", "score": 4.322204113006592}
+{"key": "sft|sample|ctx-test-03/d009|{\"via\": [-0.2, -0.9], \"goal\": [-1.4, -0.9], \"speed\": 0.66}\n", "score": 4.716195106506348}
+{"key": "sft|sample|ctx-test-03/d015|{\"via\": [-1.1, 0.8], \"goal\": [-3.5, 0.9], \"speed\": 0.7}\n", "score": 4.693683624267578}
+{"key": "sft|sample|ctx-test-04/d000|{\"via\": [1.4, 0.0], \"goal\": [2.7, 0.0], \"speed\": 0.76}\n", "score": 3.3338623046875}
+{"key": "sft|sample|ctx-test-04/d001|{\"via\": [1.1, 0.0], \"goal\": [2.3, 0.0], \"speed\": 0.57}\n", "score": 4.494377136230469}
+{"key": "sft|sample|ctx-test-04/d004|{\"via\": [1.2, -0.0], \"goal\": [2.4, -0.0], \"speed\": 0.61}\n", "score": 3.3669424057006836}
+{"key": "sft|sample|ctx-test-04/d006|{\"via\": [1.1, -0.0], \"goal\": [2.2, -0.0], \"speed\": 0.53}\n", "score": 3.908618450164795}
+{"key": "sft|sample|ctx-test-04/d007|{\"via\": [1.7, 0.0], \"goal\": [3.4, 0.0], \"speed\": 0.57}\n", "score": 2.3466310501098633}
+{"key": "sft|sample|ctx-test-04/d015|{\"via\": [-0.1, 0.9], \"goal\": [-1.5, 0.9], \"speed\": 0.7}\n", "score": 4.822946548461914}
+{"key": "sft|sample|ctx-test-04/d018|{\"via\": [-0.1, 0.9], \"goal\": [-1.5, 0.9], \"speed\": 0.7}\n", "score": 4.530017852783203}
+{"key": "sft|sample|ctx-test-04/d022|{\"via\": [0.4, 0.1], \"goal\": [0.7, 0.5], \"speed\": 0.66}\n", "score": 1.1674320697784424}
+{"key": "grpo-sft-500|greedy|ctx-test-01/d001|", "score": 3.65293288230896}
+{"key": "grpo-sft-500|greedy|ctx-test-01/d013|", "score": 4.8343987464904785}
+{"key": "grpo-sft-500|greedy|ctx-test-01/d024|", "score": 4.8613715171813965}
+{"key": "grpo-sft-500|greedy|ctx-test-01/d034|", "score": 3.933910369873047}
+{"key": "grpo-sft-500|greedy|ctx-test-01/d045|", "score": 4.765445232391357}
+{"key": "grpo-sft-500|greedy|ctx-test-01/d054|", "score": 1.8083044290542603}
+{"key": "grpo-sft-500|greedy|ctx-test-01/d068|", "score": 1.1461728811264038}
+{"key": "grpo-sft-500|greedy|ctx-test-02/d003|", "score": 3.603250026702881}
+{"key": "grpo-sft-500|greedy|ctx-test-02/d011|", "score": 3.6988253593444824}
+{"key": "grpo-sft-500|greedy|ctx-test-02/d020|", "score": 2.3222885131835938}
+{"key": "grpo-sft-500|greedy|ctx-test-03/d015|", "score": 4.711560249328613}
+{"key": "grpo-sft-500|greedy|ctx-test-04/d010|", "score": 4.167031764984131}
+{"key": "grpo-sft-500|sample|ctx-test-01/d003|{\"via\": [2.2, 0.0], \"goal\": [4.2, -0.1], \"speed\": 1.22}\n", "score": 4.836178779602051}
+{"key": "grpo-sft-500|sample|ctx-test-01/d010|{\"via\": [2.2, 0.0], \"goal\": [4.2, 0.0], \"speed\": 1.22}\n", "score": 4.915458679199219}
+{"key": "grpo-sft-500|sample|ctx-test-01/d022|{\"via\": [2.2, 0.0], \"goal\": [4.2, -0.1], \"speed\": 1.22}\n", "score": 4.959895610809326}
+{"key": "grpo-sft-500|sample|ctx-test-01/d030|{\"via\": [2.2, 0.0], \"goal\": [4.2, -0.1], \"speed\": 0.55}\n", "score": 4.145482063293457}
+{"key": "grpo-sft-500|sample|ctx-test-01/d037|{\"via\": [2.2, 0.0], \"goal\": [4.2, -0.1], \"speed\": 0.37}\n", "score": 4.397086143493652}
+{"key": "grpo-sft-500|sample|ctx-test-01/d044|{\"via\": [2.2, 0.0], \"goal\": [4.2, -0.1], \"speed\": 0.42}\n", "score": 4.468707084655762}
+{"key": "grpo-sft-500|sample|ctx-test-01/d048|{\"via\": [2.2, 0.0], \"goal\": [4.2, 0.0], \"speed\": 0.79}\n", "score": 4.862113952636719}
+{"key": "grpo-sft-500|sample|ctx-test-01/d054|{\"via\": [2.7, 1.0], \"goal\": [5.3, -0.0], \"speed\": 0.52}\n", "score": 1.8083044290542603}
+{"key": "grpo-sft-500|sample|ctx-test-01/d059|{\"via\": [2.6, 0.5], \"goal\": [5.3, 0.0], \"speed\": 0.52}\n", "score": 4.151780605316162}
+{"key": "grpo-sft-500|sample|ctx-test-01/d063|{\"via\": [1.9, -0.0], \"goal\": [3.8, -0.1], \"speed\": 0.62}\n", "score": 1.9495130777359009}
+{"key": "grpo-sft-500|sample|ctx-test-01/d069|{\"via\": [1.0, -0.7], \"goal\": [2.1, -0.7], \"speed\": 0.7}\n", "score": 1.218961238861084}
+{"key": "grpo-sft-500|sample|ctx-test-01/d071|{\"via\": [2.0, 0.7], \"goal\": [4.0, 0.6], \"speed\": 0.7}\n", "score": 1.1725788116455078}
+{"key": "grpo-sft-500|sample|ctx-test-02/d001|{\"via\": [0.9, -0.0], \"goal\": [1.8, -0.0], \"speed\": 0.79}\n", "score": 3.8483452796936035}
+{"key": "grpo-sft-500|sample|ctx-test-02/d005|{\"via\": [2.7, 0.0], \"goal\": [5.4, 0.0], \"speed\": 0.7}\n", "score": 4.453397750854492}
+{"key": "grpo-sft-500|sample|ctx-test-02/d010|{\"via\": [1.0, -0.0], \"goal\": [2.0, -0.0], \"speed\": 0.62}\n", "score": 2.447603225708008}
+{"key": "grpo-sft-500|sample|ctx-test-02/d012|{\"via\": [1.9, 0.0], \"goal\": [3.8, 0.0], \"speed\": 0.7}\n", "score": 3.5370590686798096}
+{"key": "grpo-sft-500|sample|ctx-test-02/d016|{\"via\": [1.9, -0.0], \"goal\": [3.8, -0.9], \"speed\": 0.88}\n", "score": 3.1885898113250732}
+{"key": "grpo-sft-500|sample|ctx-test-02/d024|{\"via\": [1.9, 0.0], \"goal\": [3.8, 0.0], \"speed\": 0.7}\n", "score": 1.4085237979888916}
+{"key": "grpo-sft-500|sample|ctx-test-03/d005|{\"via\": [1.0, -0.0], \"goal\": [2.1, -0.0], \"speed\": 0.62}\n", "score": 4.11497688293457}
+{"key": "grpo-sft-500|sample|ctx-test-03/d012|{\"via\": [-0.1, 0.9], \"goal\": [-1.6, 0.5], \"speed\": 0.79}\n", "score": 4.881656646728516}
+{"key": "grpo-sft-500|sample|ctx-test-04/d005|{\"via\": [1.0, -0.0], \"goal\": [2.1, -0.0], \"speed\": 0.7}\n", "score": 4.1152472496032715}
+{"key": "grpo-sft-500|sample|ctx-test-04/d008|{\"via\": [1.0, 0.0], \"goal\": [2.1, 0.0], \"speed\": 0.62}\n", "score": 4.158957481384277}
+{"key": "grpo-sft-500|sample|ctx-test-04/d015|{\"via\": [-0.0, 0.9], \"goal\": [-1.4, 0.5], \"speed\": 0.7}\n", "score": 4.876949310302734}
+{"key": "grpo-sft-500|sample|ctx-test-04/d021|{\"via\": [-0.0, 0.9], \"goal\": [-1.6, 0.5], \"speed\": 0.79}\n", "score": 4.728244304656982}
+{"key": "sft|greedy|ctx-test-01/d013|", "score": 4.683892726898193}
+{"key": "sft|greedy|ctx-test-01/d021|", "score": 4.928220272064209}
+{"key": "sft|greedy|ctx-test-01/d030|", "score": 4.396951675415039}
+{"key": "sft|greedy|ctx-test-01/d044|", "score": 4.579905986785889}
+{"key": "sft|greedy|ctx-test-01/d054|", "score": 1.897842288017273}
+{"key": "sft|greedy|ctx-test-01/d066|", "score": 2.53503155708313}
+{"key": "sft|greedy|ctx-test-01/d074|", "score": 1.6233770847320557}
+{"key": "sft|greedy|ctx-test-02/d008|", "score": 3.4213814735412598}
+{"key": "sft|greedy|ctx-test-02/d017|", "score": 2.0653316974639893}
+{"key": "sft|greedy|ctx-test-03/d002|", "score": 4.218362808227539}
+{"key": "sft|greedy|ctx-test-04/d005|", "score": 4.368704319000244}
+{"key": "sft|sample|ctx-test-01/d000|{\"via\": [2.2, 0.0], \"goal\": [4.5, 0.0], \"speed\": 1.16}\n", "score": 4.3373284339904785}
+{"key": "sft|sample|ctx-test-01/d001|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.83}\n", "score": 4.394769668579102}
+{"key": "sft|sample|ctx-test-01/d003|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.97}\n", "score": 4.491339683532715}
+{"key": "sft|sample|ctx-test-01/d006|{\"via\": [2.4, 0.0], \"goal\": [5.0, 0.0], \"speed\": 0.71}\n", "score": 2.5844979286193848}
+{"key": "sft|sample|ctx-test-01/d008|{\"via\": [2.2, 0.1], \"goal\": [4.5, 0.5], \"speed\": 0.76}\n", "score": 3.700202465057373}
+{"key": "sft|sample|ctx-test-01/d009|{\"via\": [2.2, 0.1], \"goal\": [4.5, 0.3], \"speed\": 0.76}\n", "score": 4.596126079559326}
+{"key": "sft|sample|ctx-test-01/d010|{\"via\": [2.2, 0.0], \"goal\": [4.5, -0.2], \"speed\": 0.96}\n", "score": 4.634810447692871}
+{"key": "sft|sample|ctx-test-01/d011|{\"via\": [2.2, 0.0], \"goal\": [4.5, -0.2], \"speed\": 0.96}\n", "score": 4.813240051269531}
+{"key": "sft|sample|ctx-test-01/d013|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 1.12}\n", "score": 4.686526298522949}
+{"key": "sft|sample|ctx-test-01/d014|{\"via\": [2.4, 0.0], \"goal\": [5.0, 0.0], \"speed\": 0.71}\n", "score": 4.104734897613525}
+{"key": "sft|sample|ctx-test-01/d016|{\"via\": [2.2, 0.0], \"goal\": [4.5, 0.0], \"speed\": 1.07}\n", "score": 4.930181980133057}
+{"key": "sft|sample|ctx-test-01/d017|{\"via\": [2.2, 0.0], \"goal\": [4.5, 0.0], \"speed\": 1.16}\n", "score": 4.885294437408447}
+{"key": "sft|sample|ctx-test-01/d018|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.95}\n", "score": 2.14672589302063}
+{"key": "sft|sample|ctx-test-01/d020|{\"via\": [2.2, -0.0], \"goal\": [4.4, 0.3], \"speed\": 0.97}\n", "score": 4.753866672515869}
+{"key": "sft|sample|ctx-test-01/d021|{\"via\": [2.2, 0.0], \"goal\": [4.5, 0.1], \"speed\": 1.16}\n", "score": 4.929194450378418}
+{"key": "sft|sample|ctx-test-01/d022|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.95}\n", "score": 4.775574684143066}
+{"key": "sft|sample|ctx-test-01/d023|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.65}\n", "score": 2.7646048069000244}
+{"key": "sft|sample|ctx-test-01/d024|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.96}\n", "score": 4.730216979980469}
+{"key": "sft|sample|ctx-test-01/d025|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.65}\n", "score": 4.663778305053711}
+{"key": "sft|sample|ctx-test-01/d026|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.67}\n", "score": 4.248900890350342}
+{"key": "sft|sample|ctx-test-01/d027|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.46}\n", "score": 4.587709426879883}
+{"key": "sft|sample|ctx-test-01/d029|{\"via\": [2.2, 0.0], \"goal\": [4.5, 0.0], \"speed\": 0.5}\n", "score": 3.8968052864074707}
+{"key": "sft|sample|ctx-test-01/d031|{\"via\": [2.2, -0.0], \"goal\": [4.4, 0.3], \"speed\": 0.45}\n", "score": 1.9281330108642578}
+{"key": "sft|sample|ctx-test-01/d034|{\"via\": [2.3, -0.0], \"goal\": [4.5, 0.0], \"speed\": 0.3}\n", "score": 4.066756248474121}
+{"key": "sft|sample|ctx-test-01/d036|{\"via\": [2.2, -0.0], \"goal\": [4.4, 0.3], \"speed\": 0.41}\n", "score": 3.9115211963653564}
+{"key": "sft|sample|ctx-test-01/d037|{\"via\": [2.2, 0.0], \"goal\": [4.5, 0.0], \"speed\": 0.4}\n", "score": 4.60320520401001}
+{"key": "sft|sample|ctx-test-01/d038|{\"via\": [2.2, -0.0], \"goal\": [4.4, 0.6], \"speed\": 0.31}\n", "score": 4.477962017059326}
+{"key": "sft|sample|ctx-test-01/d039|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.31}\n", "score": 4.561471939086914}
+{"key": "sft|sample|ctx-test-01/d041|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.76}\n", "score": 2.1580538749694824}
+{"key": "sft|sample|ctx-test-01/d043|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.33}\n", "score": 3.496067523956299}
+{"key": "sft|sample|ctx-test-01/d045|{\"via\": [2.2, -0.0], \"goal\": [4.4, 0.3], \"speed\": 0.45}\n", "score": 4.80055046081543}
+{"key": "sft|sample|ctx-test-01/d046|{\"via\": [2.2, 0.0], \"goal\": [4.4, 0.0], \"speed\": 0.47}\n", "score": 4.301505088806152}
+{"key": "sft|sample|ctx-test-01/d047|{\"via\": [2.2, -0.0], \"goal\": [4.4, 0.3], \"speed\": 0.49}\n", "score": 4.827601432800293}
+{"key": "sft|sample|ctx-test-01/d048|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.65}\n", "score": 4.60529899597168}
+{"key": "sft|sample|ctx-test-01/d050|{\"via\": [2.2, -0.0], \"goal\": [4.5, -0.0], \"speed\": 0.9}\n", "score": 4.171518325805664}
+{"key": "sft|sample|ctx-test-01/d051|{\"via\": [2.3, -0.0], \"goal\": [4.5, 0.0], \"speed\": 0.57}\n", "score": 2.3916616439819336}
+{"key": "sft|sample|ctx-test-01/d052|{\"via\": [2.7, 0.9], \"goal\": [4.5, 2.0], \"speed\": 0.67}\n", "score": 3.1156349182128906}
+{"key": "sft|sample|ctx-test-01/d054|{\"via\": [2.4, 0.6], \"goal\": [4.9, 0.8], \"speed\": 0.53}\n", "score": 1.921733021736145}
+{"key": "sft|sample|ctx-test-01/d056|{\"via\": [2.4, 0.6], \"goal\": [4.9, 0.8], \"speed\": 0.56}\n", "score": 1.6017895936965942}
+{"key": "sft|sample|ctx-test-01/d057|{\"via\": [2.7, 0.9], \"goal\": [4.5, 2.7], \"speed\": 0.65}\n", "score": 1.2523316144943237}
+{"key": "sft|sample|ctx-test-01/d059|{\"via\": [2.7, -0.0], \"goal\": [5.4, -0.0], \"speed\": 0.53}\n", "score": 1.541053056716919}
+{"key": "sft|sample|ctx-test-01/d061|{\"via\": [2.7, -0.0], \"goal\": [5.4, -0.0], \"speed\": 0.8}\n", "score": 1.9238473176956177}
+{"key": "sft|sample|ctx-test-01/d065|{\"via\": [2.5, -0.5], \"goal\": [5.2, 0.0], \"speed\": 0.76}\n", "score": 1.6427643299102783}
+{"key": "sft|sample|ctx-test-01/d066|{\"via\": [2.4, 0.1], \"goal\": [5.0, 0.4], \"speed\": 0.51}\n", "score": 1.181502103805542}
+{"key": "sft|sample|ctx-test-01/d067|{\"via\": [2.2, -0.4], \"goal\": [4.4, -0.5], \"speed\": 0.81}\n", "score": 1.6910905838012695}
+{"key": "sft|sample|ctx-test-01/d069|{\"via\": [1.2, -0.9], \"goal\": [2.4, -0.9], \"speed\": 0.66}\n", "score": 1.1415791511535645}
+{"key": "sft|sample|ctx-test-01/d070|{\"via\": [1.8, 0.2], \"goal\": [4.2, 0.3], \"speed\": 0.6}\n", "score": 1.3638510704040527}
+{"key": "sft|sample|ctx-test-01/d071|{\"via\": [1.9, 0.2], \"goal\": [3.7, 0.2], \"speed\": 0.74}\n", "score": 1.2647424936294556}
+{"key": "sft|sample|ctx-test-01/d072|{\"via\": [1.9, 0.6], \"goal\": [3.9, 0.6], \"speed\": 0.86}\n", "score": 4.753501892089844}
+{"key": "sft|sample|ctx-test-01/d073|{\"via\": [2.3, 0.0], \"goal\": [4.5, -0.0], \"speed\": 0.61}\n", "score": 3.2210941314697266}
+{"key": "sft|sample|ctx-test-02/d001|{\"via\": [1.4, 0.0], \"goal\": [2.7, 0.0], \"speed\": 0.76}\n", "score": 3.504960775375366}
+{"key": "sft|sample|ctx-test-02/d002|{\"via\": [1.1, -0.0], \"goal\": [2.2, -0.0], \"speed\": 0.6}\n", "score": 3.9852304458618164}
+{"key": "sft|sample|ctx-test-02/d003|{\"via\": [1.2, -0.0], \"goal\": [2.4, -0.0], \"speed\": 0.66}\n", "score": 4.022457122802734}
+{"key": "sft|sample|ctx-test-02/d004|{\"via\": [1.7, 0.0], \"goal\": [3.4, 0.0], \"speed\": 0.56}\n", "score": 3.5923523902893066}
+{"key": "sft|sample|ctx-test-02/d005|{\"via\": [1.8, -0.0], \"goal\": [3.9, -0.0], \"speed\": 0.67}\n", "score": 2.85768461227417}
+{"key": "sft|sample|ctx-test-02/d006|{\"via\": [0.2, 0.0], \"goal\": [0.5, 0.0], \"speed\": 0.64}\n", "score": 4.678587436676025}
+{"key": "sft|sample|ctx-test-02/d007|{\"via\": [0.2, 0.0], \"goal\": [0.5, 0.0], \"speed\": 0.64}\n", "score": 4.900385856628418}
+{"key": "sft|sample|ctx-test-02/d008|{\"via\": [1.7, 0.0], \"goal\": [3.4, 0.0], \"speed\": 0.76}\n", "score": 3.5111634731292725}
+{"key": "sft|sample|ctx-test-02/d009|{\"via\": [1.5, 0.0], \"goal\": [3.0, 0.0], \"speed\": 0.64}\n", "score": 2.9631729125976562}
+{"key": "sft|sample|ctx-test-02/d010|{\"via\": [2.2, -0.4], \"goal\": [4.4, -0.8], \"speed\": 0.61}\n", "score": 4.602934837341309}
+{"key": "sft|sample|ctx-test-02/d011|{\"via\": [2.0, 0.2], \"goal\": [4.0, 0.4], \"speed\": 0.61}\n", "score": 3.3582682609558105}
+{"key": "sft|sample|ctx-test-02/d013|{\"via\": [0.6, -0.0], \"goal\": [1.3, 0.0], \"speed\": 0.57}\n", "score": 1.9922000169754028}
+{"key": "sft|sample|ctx-test-02/d014|{\"via\": [0.6, -0.7], \"goal\": [1.3, -1.4], \"speed\": 0.68}\n", "score": 2.6258902549743652}
+{"key": "sft|sample|ctx-test-02/d016|{\"via\": [1.8, -0.0], \"goal\": [3.9, -0.0], \"speed\": 0.87}\n", "score": 4.1292924880981445}
+{"key": "sft|sample|ctx-test-02/d018|{\"via\": [1.8, 0.0], \"goal\": [3.9, 1.0], \"speed\": 0.6}\n", "score": 2.7549521923065186}
+{"key": "sft|sample|ctx-test-02/d019|{\"via\": [1.9, 0.2], \"goal\": [3.7, 0.4], \"speed\": 0.64}\n", "score": 2.794149398803711}
+{"key": "sft|sample|ctx-test-02/d021|{\"via\": [1.5, -0.0], \"goal\": [2.9, 0.2], \"speed\": 0.8}\n", "score": 2.0852432250976562}
+{"key": "sft|sample|ctx-test-02/d024|{\"via\": [2.4, 0.1], \"goal\": [5.0, 0.4], \"speed\": 0.67}\n", "score": 1.7836867570877075}
+{"key": "sft|sample|ctx-test-03/d000|{\"via\": [3.1, -0.2], \"goal\": [6.0, -0.9], \"speed\": 0.6}\n", "score": 2.853984832763672}
+{"key": "sft|sample|ctx-test-03/d002|{\"via\": [1.2, -0.0], \"goal\": [2.4, -0.0], \"speed\": 0.81}\n", "score": 4.355230808258057}
+{"key": "sft|sample|ctx-test-03/d003|{\"via\": [1.1, 0.0], \"goal\": [2.3, 0.0], \"speed\": 0.52}\n", "score": 4.49970006942749}
+{"key": "sft|sample|ctx-test-03/d004|{\"via\": [0.9, -0.0], \"goal\": [1.9, -0.0], \"speed\": 0.57}\n", "score": 3.6634907722473145}
+{"key": "sft|sample|ctx-test-03/d007|{\"via\": [1.3, 0.0], \"goal\": [2.7, 0.0], \"speed\": 0.67}\n", "score": 4.365557670593262}
+{"key": "sft|sample|ctx-test-03/d008|{\"via\": [1.3, 0.0], \"goal\": [2.7, 0.0], \"speed\": 0.61}\n", "score": 4.2190752029418945}
+{"key": "sft|sample|ctx-test-03/d015|{\"via\": [-1.0, 0.9], \"goal\": [-3.4, 0.8], \"speed\": 0.67}\n", "score": 4.846787452697754}
+{"key": "sft|sample|ctx-test-04/d000|{\"via\": [1.2, -0.0], \"goal\": [2.4, -0.0], \"speed\": 0.81}\n", "score": 3.4638359546661377}
+{"key": "sft|sample|ctx-test-04/d001|{\"via\": [1.0, 0.0], \"goal\": [2.0, 0.0], \"speed\": 0.61}\n", "score": 4.042343616485596}
+{"key": "sft|sample|ctx-test-04/d004|{\"via\": [1.1, -0.0], \"goal\": [2.3, -0.0], \"speed\": 0.57}\n", "score": 3.852980136871338}
+{"key": "sft|sample|ctx-test-04/d005|{\"via\": [1.0, 0.0], \"goal\": [2.0, 0.0], \"speed\": 0.67}\n", "score": 4.1901397705078125}
+{"key": "sft|sample|ctx-test-04/d007|{\"via\": [1.4, 0.0], \"goal\": [2.9, 0.0], \"speed\": 0.56}\n", "score": 2.4416937828063965}
+{"key": "sft|sample|ctx-test-04/d009|{\"via\": [1.2, -0.0], \"goal\": [2.4, -0.0], \"speed\": 0.81}\n", "score": 4.079095840454102}
+{"key": "sft|sample|ctx-test-04/d015|{\"via\": [-1.1, 0.9], \"goal\": [-3.4, 0.9], \"speed\": 0.7}\n", "score": 4.862096786499023}
+{"key": "sft|sample|ctx-test-04/d022|{\"via\": [-0.2, -0.9], \"goal\": [-1.4, -0.6], \"speed\": 0.66}\n", "score": 3.0531976222991943}

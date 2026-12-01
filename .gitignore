@@ -222,7 +222,31 @@ __marimo__/
 CLAUDE.md
 docs/superpowers/
 
-data/
+# data/: only small metadata is tracked; clips, renders, logs and model weights are on Hugging Face (dataset ShayManor/nuance-data)
+data/**
+!data/**/
+!data/batches/**/*.json
+!data/batches/**/*.jsonl
+!data/batches/**/*.txt
+!data/policy-test/**/*.json
+!data/policy-test/**/*.jsonl
+!data/policy-test/**/*.txt
+!data/policy-test/**/*.sh
+!data/ratings/rater-db/*.db
+!data/bench/**/*.json
+!data/bench/**/*.jsonl
+!data/runs/*/*.json
+!data/runs/*/*.jsonl
+!data/runs/policy-final/rollouts/*.json*
+data/batches/*/videos/**
+data/batches/*/frames/**
+data/policy-test/*/videos/**
+data/policy-test/*/frames/**
+data/.cache/
+# third-party assets (HSSD, HM3D, Spot model): fetched by their own scripts, not ours to redistribute
+data/scene_datasets/
+data/robots/
+data/versioned_data/
 rater/web/node_modules/
 rater/web/dist/
 .idea/

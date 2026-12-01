@@ -1,0 +1,5 @@
+Fixed 2026-11-24, before any rating of ctx-eval-rate-01 exists.
+Main: every arm on the same 139 decisions; an action with no clip (unparseable or not walkable) scores 1, the lowest rating. Primary comparison: grpo-sft-200 minus sft, paired by decision, 95% interval from resampling scenes.
+Sensitivity: unwalkable left out, paired on the 86 decisions where both sft and grpo-sft-200 have a clip.
+Clip shared by two arms: one rating, counts for both. Families side, pass, around, length (and stop, n=9) are not reported separately.
+Rating order: ctx-eval-rate-01a (186 main-pair clips) first, then ctx-eval-rate-01b (168, grpo-only-200 and base). Blind, shuffled by the rater server (seed 0). 01b is a later session, so comparisons across the two batches can include rater drift.

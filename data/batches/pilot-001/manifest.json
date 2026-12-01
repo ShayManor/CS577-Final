@@ -1,0 +1,152 @@
+{
+  "batch_id": "pilot-001",
+  "seed": 0,
+  "scenes": [
+    "yr17PDCnDDW",
+    "k1cupFYWXJ6",
+    "LT9Jq6dN3Ea",
+    "eF36g7L6Z9M",
+    "HY1NcmCgn3n",
+    "cvZr5TUy5C5",
+    "p53SfW6mjZe",
+    "wcojb4TFT35",
+    "y9hTuugGdiq",
+    "mv2HUxq3B53",
+    "zt1RVoi7PcG",
+    "q5QZSEeHe5g"
+  ],
+  "n_decisions": 17,
+  "created_at": "2026-10-21T03:59:29.245343+00:00",
+  "strata": [
+    {
+      "clutter": "high",
+      "location": "near_furniture",
+      "ahead": "open",
+      "start_speed": "fast",
+      "count": 1
+    },
+    {
+      "clutter": "high",
+      "location": "near_furniture",
+      "ahead": "open",
+      "start_speed": "slow",
+      "count": 1
+    },
+    {
+      "clutter": "high",
+      "location": "near_furniture",
+      "ahead": "turn",
+      "start_speed": "fast",
+      "count": 1
+    },
+    {
+      "clutter": "high",
+      "location": "near_furniture",
+      "ahead": "turn",
+      "start_speed": "slow",
+      "count": 1
+    },
+    {
+      "clutter": "low",
+      "location": "corridor",
+      "ahead": "narrowing",
+      "start_speed": "slow",
+      "count": 1
+    },
+    {
+      "clutter": "low",
+      "location": "corridor",
+      "ahead": "open",
+      "start_speed": "fast",
+      "count": 1
+    },
+    {
+      "clutter": "low",
+      "location": "corridor",
+      "ahead": "open",
+      "start_speed": "slow",
+      "count": 1
+    },
+    {
+      "clutter": "low",
+      "location": "corridor",
+      "ahead": "turn",
+      "start_speed": "fast",
+      "count": 1
+    },
+    {
+      "clutter": "low",
+      "location": "corridor",
+      "ahead": "turn",
+      "start_speed": "slow",
+      "count": 1
+    },
+    {
+      "clutter": "low",
+      "location": "near_furniture",
+      "ahead": "narrowing",
+      "start_speed": "slow",
+      "count": 1
+    },
+    {
+      "clutter": "low",
+      "location": "near_furniture",
+      "ahead": "open",
+      "start_speed": "fast",
+      "count": 1
+    },
+    {
+      "clutter": "low",
+      "location": "near_furniture",
+      "ahead": "open",
+      "start_speed": "slow",
+      "count": 1
+    },
+    {
+      "clutter": "low",
+      "location": "near_furniture",
+      "ahead": "turn",
+      "start_speed": "slow",
+      "count": 1
+    },
+    {
+      "clutter": "low",
+      "location": "open",
+      "ahead": "narrowing",
+      "start_speed": "fast",
+      "count": 1
+    },
+    {
+      "clutter": "low",
+      "location": "open",
+      "ahead": "narrowing",
+      "start_speed": "slow",
+      "count": 1
+    },
+    {
+      "clutter": "low",
+      "location": "open",
+      "ahead": "open",
+      "start_speed": "fast",
+      "count": 1
+    },
+    {
+      "clutter": "low",
+      "location": "open",
+      "ahead": "turn",
+      "start_speed": "fast",
+      "count": 1
+    }
+  ],
+  "phrases": {
+    "much slower": 4,
+    "slightly faster": 5,
+    "much faster": 4,
+    "slightly slower": 4
+  },
+  "pool": {
+    "accepted": 480,
+    "body_rejected": 207,
+    "no_path": 78
+  }
+}
