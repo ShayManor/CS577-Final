@@ -1,5 +1,35 @@
 # NUANCE
 
+## Setup
+
+`setup.sh` uses [uv](https://docs.astral.sh/uv/) to build three environments in the repo root (tested in the `nvidia/cuda:13.1.2-cudnn-devel-ubuntu24.04` container):
+
+| Env | Python | Runs |
+|---|---|---|
+| `.venv` | 3.12 | reward model, policy training (SFT, DPO, GRPO), scoring, analysis, rater server |
+| `.venv-hab` | 3.9 | habitat-sim 0.3.3 (built from source): clip rendering and GRPO rollouts |
+| `.venv-loco` | 3.11 | MuJoCo Playground Spot walking controller |
+
+```bash
+bash setup.sh                  # about 1 h, most of it the habitat-sim build
+SKIP_HABITAT=1 bash setup.sh   # skip habitat-sim: everything except clip rendering and GRPO
+source .venv/bin/activate
+```
+
+The code finds `.venv-hab` and `.venv-loco` on its own; set `NUANCE_HAB_PYTHON` or `NUANCE_LOCO_PYTHON` to use other interpreters.
+
+Accept the HSSD license on Hugging Face, log in (`huggingface-cli login`), then fetch the assets:
+
+```bash
+.venv-hab/bin/python scripts/fetch_hssd.py configs/pilot_scenes.txt   # training scenes
+.venv-hab/bin/python scripts/fetch_hssd.py configs/test_scenes.txt    # held-out test scenes
+.venv-hab/bin/python -m habitat_sim.utils.datasets_download --uids hab_spot_arm --data-path data/
+.venv-hab/bin/python scripts/make_yellow_spot.py
+.venv-loco/bin/python scripts/train_spot_policy.py --terrain rough --out data/policies/spot_rough
+```
+
+## Overview
+
 NUANCE (Natural-language Understanding of Ambiguous Navigation Commands in Environments) learns what vague navigation instructions such as "go a little faster" or "give the chair more room" mean, from human ratings of a simulated Boston Dynamics Spot. A reward model predicts the human rating of a clip, and a Qwen3.5-4B policy is trained against it with SFT and then GRPO. CS577 final project, Purdue, by Shay Manor and Henry Cheung.
 
 ## Data and sources
@@ -11,50 +41,25 @@ NUANCE (Natural-language Understanding of Ambiguous Navigation Commands in Envir
 - **Walking controller:** Spot joystick policy from [MuJoCo Playground](https://github.com/google-deepmind/mujoco_playground)
 - **Base models:** [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) (policy), [Qwen/Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) (reward model)
 
-## Setup
-
-Three environments: `nuance` renders clips in Habitat (Python 3.9), `spot-loco` runs the MuJoCo walking controller (Python 3.11), and a training env holds the model code.
-
-```bash
-conda env create -f environment.yml          # nuance
-conda env create -f environment-loco.yml     # spot-loco
-conda create -n train python=3.11 && conda run -n train pip install torch transformers peft trl datasets scipy matplotlib imageio
-```
-
-Accept the HSSD license on Hugging Face, log in (`huggingface-cli login`), then fetch the assets:
-
-```bash
-conda activate nuance
-python scripts/fetch_hssd.py configs/pilot_scenes.txt   # training scenes
-python scripts/fetch_hssd.py configs/test_scenes.txt    # held-out test scenes
-python -m habitat_sim.utils.datasets_download --uids hab_spot_arm --data-path data/
-python scripts/make_yellow_spot.py
-conda run -n spot-loco python scripts/train_spot_policy.py --terrain rough --out data/policies/spot_rough
-```
-
-Set `NUANCE_LOCO_PYTHON` if the `spot-loco` interpreter is not at `~/miniconda3/envs/spot-loco/bin/python`.
-
 ## Reproduce
 
 To skip clip generation and rating, download the dataset above and start at step 3.
 
-1. **Generate clips** (`nuance` env):
+1. **Generate clips:**
    ```bash
-   python -m nuance.generate_instructions run --scenes configs/pilot_scenes.txt \
+   .venv-hab/bin/python -m nuance.generate_instructions run --scenes configs/pilot_scenes.txt \
        --per-instruction 1 --batch-id ctx-001 --out data/batches/ctx-001 --workers 4
    ```
-2. **Rate clips.** Build the frontend once, then serve a batch:
+2. **Rate clips.** `setup.sh` builds the frontend; serve a batch:
    ```bash
-   (cd rater/web && npm install && npm run build)
-   pip install -r requirements-rater.txt
    python -m rater.server --batch data/batches/ctx-001 --db data/ratings/ratings.db --host 0.0.0.0
    ```
-3. **Train the reward model** (training env):
+3. **Train the reward model:**
    ```bash
    python -m nuance.reward_model train --ratings data/ratings/ratings.db \
        --batches data/batches/ctx-001 --out data/runs/rm-001
    ```
-4. **Train the policy:** SFT warm-up, then GRPO against the reward model. GRPO walks and renders every sampled action, so it needs the `nuance` and `spot-loco` envs on the same machine.
+4. **Train the policy:** SFT warm-up, then GRPO against the reward model. GRPO walks and renders every sampled action, so it needs `.venv-hab` and `.venv-loco`.
    ```bash
    python -m nuance.train_policy sft --ratings data/ratings/ratings.db \
        --batches data/batches/ctx-001 --out data/runs/sft-001
@@ -66,9 +71,12 @@ To skip clip generation and rating, download the dataset above and start at step
 ## Tests
 
 ```bash
-pytest tests/generator tests/rater tests/train   # nuance env for generator, any env with flask for rater
-pytest tests/loco                                # spot-loco env
+.venv-hab/bin/python -m pytest tests/generator
+.venv/bin/python -m pytest tests/rater tests/train
+.venv-loco/bin/python -m pytest tests/loco
 ```
+
+`tests/generator/test_{generate,render,scenes_context}.py` need the HSSD scenes and `tests/loco` needs the walking policy from Setup. On a machine without a GPU, set `NUANCE_GPU_DEVICE=-1` to render with Mesa on the CPU.
 
 ## License
 

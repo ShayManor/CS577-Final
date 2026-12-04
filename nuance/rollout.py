@@ -21,8 +21,8 @@ import threading
 import time
 from pathlib import Path
 
-HAB_PYTHON = os.path.expanduser(os.environ.get("NUANCE_HAB_PYTHON", "~/miniconda3/envs/nuance/bin/python"))
 REPO = Path(__file__).resolve().parent.parent
+HAB_PYTHON = os.environ.get("NUANCE_HAB_PYTHON", str(REPO / ".venv-hab/bin/python"))
 SNAP_MAX_M = 0.5  # a via or goal farther than this from the navmesh is not somewhere Spot can go
 # how close a failed action came, in [0, 1]: off the floor (0 to NEAR_SNAP, falling to 0 at NEAR_SNAP_M past
 # SNAP_MAX_M), an invalid line (NEAR_SNAP to NEAR_WALK as the body's worst clearance rises from NEAR_DEPTH_M short of

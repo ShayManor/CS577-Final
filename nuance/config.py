@@ -80,6 +80,6 @@ FRONT_CAM_HEIGHT = 0.5
 FRONT_CAM_FORWARD = 0.45
 SPOT_BASE_HEIGHT = 0.54
 # Python of the spot-loco env (mujoco, jax, playground) that runs nuance.spot_walk.
-LOCO_PYTHON = os.path.expanduser(os.environ.get("NUANCE_LOCO_PYTHON", "~/miniconda3/envs/spot-loco/bin/python"))
+LOCO_PYTHON = os.environ.get("NUANCE_LOCO_PYTHON", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), ".venv-loco/bin/python"))
 SPOT_POLICY_DIR = "data/policies/spot_rough"  # scripts/train_spot_policy.py --terrain rough
 SCENE_DATASET = "data/scene_datasets/hssd-hab/hssd-hab.scene_dataset_config.json"
