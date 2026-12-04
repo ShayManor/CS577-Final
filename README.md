@@ -16,7 +16,7 @@ SKIP_HABITAT=1 bash setup.sh   # skip habitat-sim: everything except clip render
 source .venv/bin/activate
 ```
 
-The code finds `.venv-hab` and `.venv-loco` on its own; set `NUANCE_HAB_PYTHON` or `NUANCE_LOCO_PYTHON` to use other interpreters.
+The code finds `.venv-hab` and `.venv-loco` on its own; set `NUANCE_HAB_PYTHON` or `NUANCE_LOCO_PYTHON` to use other interpreters. Habitat renders on the GPU when the container exposes NVIDIA's EGL (`docker run --gpus all -e NVIDIA_DRIVER_CAPABILITIES=all`) and on the CPU with Mesa otherwise; `NUANCE_GPU_DEVICE` overrides the choice.
 
 Accept the HSSD license on Hugging Face, log in (`huggingface-cli login`), then fetch the assets:
 
@@ -43,7 +43,14 @@ NUANCE (Natural-language Understanding of Ambiguous Navigation Commands in Envir
 
 ## Reproduce
 
-To skip clip generation and rating, download the dataset above and start at step 3.
+To skip clip generation and rating, download the dataset above, render the policy's top-down maps (they need the HSSD scenes), and start at step 3:
+
+```bash
+hf download ShayManor/NUANCE --repo-type dataset --local-dir data/nuance
+.venv-hab/bin/python scripts/render_policy_maps.py data/nuance/clips
+```
+
+Steps 3 and 4 use the dataset's clips and the ratings in `data/ratings/rater-db/ratings.db`; for your own batch, pass its directory and the rater server's database instead.
 
 1. **Generate clips:**
    ```bash
@@ -56,15 +63,17 @@ To skip clip generation and rating, download the dataset above and start at step
    ```
 3. **Train the reward model:**
    ```bash
-   python -m nuance.reward_model train --ratings data/ratings/ratings.db \
-       --batches data/batches/ctx-001 --out data/runs/rm-001
+   python -m nuance.reward_model train --ratings data/ratings/rater-db/ratings.db \
+       --batches data/nuance/clips --out data/runs/rm-001
    ```
-4. **Train the policy:** SFT warm-up, then GRPO against the reward model. GRPO walks and renders every sampled action, so it needs `.venv-hab` and `.venv-loco`.
+4. **Train the policy:** SFT warm-up, then GRPO against the reward model, with DPO from the same SFT adapter as a baseline. GRPO walks and renders every sampled action, so it needs `.venv-hab` and `.venv-loco`.
    ```bash
-   python -m nuance.train_policy sft --ratings data/ratings/ratings.db \
-       --batches data/batches/ctx-001 --out data/runs/sft-001
+   python -m nuance.train_policy sft --ratings data/ratings/rater-db/ratings.db \
+       --batches data/nuance/clips --out data/runs/sft-001
    python -m nuance.train_policy grpo --sft data/runs/sft-001 --rm data/runs/rm-001/adapter \
-       --batches data/batches/ctx-001 --out data/runs/grpo-001
+       --batches data/nuance/clips --out data/runs/grpo-001
+   python -m nuance.train_policy dpo --ratings data/ratings/rater-db/ratings.db \
+       --batches data/nuance/clips --sft data/runs/sft-001 --out data/runs/dpo-001
    ```
 5. **Evaluate** on the held-out scenes in `configs/test_scenes.txt`: score policy clips with `scripts/score_policy_clips.py`, collect human ratings with the rater server, and summarize them with `scripts/human_eval.py`.
 
@@ -76,7 +85,7 @@ To skip clip generation and rating, download the dataset above and start at step
 .venv-loco/bin/python -m pytest tests/loco
 ```
 
-`tests/generator/test_{generate,render,scenes_context}.py` need the HSSD scenes and `tests/loco` needs the walking policy from Setup. On a machine without a GPU, set `NUANCE_GPU_DEVICE=-1` to render with Mesa on the CPU.
+`tests/generator/test_{generate,render,scenes_context}.py` need the HSSD scenes and `tests/loco` needs the walking policy from Setup.
 
 ## License
 

@@ -1,3 +1,4 @@
+import ctypes
 import math
 import os
 import random
@@ -12,12 +13,23 @@ from nuance.config import (BODY_CHECK_STEP_M, BODY_MIN_CLEARANCE, CHASE_DEPTH_RE
                            SPOT_HALF_LENGTH, TOPDOWN_CAM_HEIGHT, TOPDOWN_RES)
 from nuance.context import _cum, _heading, _pos
 
+def _nvidia_egl() -> bool:
+    if not any(os.path.exists(f"{d}/10_nvidia.json") for d in ("/usr/share/glvnd/egl_vendor.d", "/etc/glvnd/egl_vendor.d")):
+        return False
+    try:
+        ctypes.CDLL("libEGL_nvidia.so.0")
+        return True
+    except OSError:
+        return False
+
+
 def make_sim(scene_id: str, seed: int = 0, sim=None) -> habitat_sim.Simulator:
     backend = habitat_sim.SimulatorConfiguration()
     backend.scene_id = scene_id
     backend.scene_dataset_config_file = SCENE_DATASET
     backend.enable_physics = True
-    backend.gpu_device_id = int(os.environ.get("NUANCE_GPU_DEVICE", 0))  # -1: any EGL device (Mesa software on CPU nodes)
+    # -1: any EGL device (Mesa software on CPU nodes); the default is the GPU only when NVIDIA's EGL is installed
+    backend.gpu_device_id = int(os.environ.get("NUANCE_GPU_DEVICE", 0 if _nvidia_egl() else -1))
 
     top = habitat_sim.CameraSensorSpec()
     top.uuid = "topdown"

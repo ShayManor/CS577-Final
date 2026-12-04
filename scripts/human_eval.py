@@ -166,7 +166,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 col = {"base": "#bbbbbb", "sft": "#4c78a8", "dpo": "#2a9d8f", "grpo-sft-500": "#d95f02", "grpo-only-500": "#777777", "grpo-kl-500": "#b5179e"}
 plt.rcParams.update({"font.size": 8})
-fig, ax = plt.subplots(1, 3, figsize=(7.0, 1.75), gridspec_kw={"width_ratios": [1.9, 1.05, 0.8]})
+fig, ax = plt.subplots(figsize=(3.3, 1.9)); ax = [ax]
 A = [x for x in ("base", "sft", "dpo", "grpo-only-500", "grpo-sft-500", "grpo-kl-500") if x in out["eval50"]]
 SHORT = {"base": "base", "sft": "SFT", "dpo": "DPO", "grpo-only-500": "GRPO\nno SFT", "grpo-sft-500": "GRPO\nfrom SFT", "grpo-kl-500": "GRPO\n+ KL"}
 E50 = out["eval50"]
@@ -176,17 +176,6 @@ for i, x in enumerate(A):  # the five arms on the fixed decisions, unwalkable = 
     ax[0].errorbar(i, q["mean"], [[q["mean"] - q["lo"]], [q["hi"] - q["mean"]]], color="#333333", lw=0.9, capsize=0)
 ax[0].set_xticks(range(len(A))); ax[0].set_xticklabels([SHORT[x] for x in A], fontsize=6.5); ax[0].set_ylim(1, 5)
 ax[0].set_ylabel("human rating")
-B = [x for x in A if x != "sft"]
-for i, x in enumerate(B):  # paired difference from SFT on the same decisions
-    q = E50[x]; y = len(B) - 1 - i
-    ax[1].errorbar(q["diff"], y, xerr=[[q["diff"] - q["dlo"]], [q["dhi"] - q["diff"]]], fmt="o", color=col[x], ms=4, lw=1.2, capsize=0)
-ax[1].axvline(0, color="#999999", lw=0.8, ls=":")
-ax[1].set_yticks(range(len(B))); ax[1].set_yticklabels([SHORT[x].replace("\n", " ") for x in B][::-1])
-ax[1].set_xlabel("difference from SFT")
-jit = rng.uniform(-0.15, 0.15, len(P))
-ax[2].scatter(P[:, 1], P[:, 0] + jit, s=3, color="#4c78a8", alpha=0.5, lw=0)
-ax[2].plot([1, 5], [1, 5], color="#999999", lw=0.8, ls=":")
-ax[2].set_xlabel("reward-model score"); ax[2].set_ylabel("human rating"); ax[2].set_xlim(1, 5); ax[2].set_ylim(0.6, 5.4)
 for q in ax:
     q.spines[["top", "right"]].set_visible(False)
 plt.tight_layout(pad=0.3, w_pad=1.0); plt.savefig("paper/figures/human.pdf", bbox_inches="tight", pad_inches=0.02); plt.savefig("data/previews/paper-human.png", dpi=200, bbox_inches="tight", pad_inches=0.02)

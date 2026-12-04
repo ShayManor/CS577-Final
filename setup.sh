@@ -13,8 +13,12 @@ if command -v apt-get >/dev/null; then
   SUDO=""; [ "$(id -u)" = 0 ] || SUDO=sudo
   $SUDO apt-get update -qq
   DEBIAN_FRONTEND=noninteractive $SUDO apt-get install -y -qq --no-install-recommends \
-    git build-essential ca-certificates curl libegl-dev libgl-dev libopengl-dev libglvnd-dev \
+    git git-lfs build-essential ca-certificates curl libegl-dev libgl-dev libopengl-dev libglvnd-dev \
     libegl1 libegl-mesa0 libgl1-mesa-dri libjpeg-dev zlib1g-dev ffmpeg >/dev/null
+  # glvnd's pointer to NVIDIA's EGL, which the CUDA images lack; habitat renders on the GPU when the driver's
+  # libEGL_nvidia is mounted (docker --gpus all -e NVIDIA_DRIVER_CAPABILITIES=all), else on the CPU with Mesa
+  [ -e /usr/share/glvnd/egl_vendor.d/10_nvidia.json ] || echo '{"file_format_version": "1.0.0", "ICD": {"library_path": "libEGL_nvidia.so.0"}}' \
+    | $SUDO tee /usr/share/glvnd/egl_vendor.d/10_nvidia.json >/dev/null
 fi
 
 command -v uv >/dev/null || { curl -LsSf https://astral.sh/uv/install.sh | sh; export PATH="$HOME/.local/bin:$PATH"; }
